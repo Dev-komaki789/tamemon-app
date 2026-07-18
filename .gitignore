@@ -1,0 +1,20 @@
+# Python / Django
+backend/.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+
+# 環境変数（秘密鍵・APIキーなど）
+.env
+*.env
+
+# Node / React
+node_modules/
+dist/
+
+# ローカル専用（リポジトリに含めない）
+CLAUDE.md
+.claude/
+
+# OS / エディタ
+.DS_Store
