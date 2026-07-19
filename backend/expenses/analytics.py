@@ -1,0 +1,69 @@
+# pandas を使った集計API
+import pandas as pd
+from django.utils import timezone
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from .models import Transaction
+
+
+# 月次サマリー：合計・カテゴリ別・前月比を返す
+class SummaryView(APIView):
+    def get(self, request):
+        qs = Transaction.objects.filter(user=request.user).values("date", "amount", "category")
+        df = pd.DataFrame(list(qs))
+
+        month = request.query_params.get("month") or timezone.now().strftime("%Y-%m")
+        prev_month = str(pd.Period(month, freq="M") - 1)
+
+        if df.empty:
+            return Response({
+                "month": month, "total": 0, "by_category": [],
+                "prev_total": 0, "diff": 0, "percent": None,
+            })
+
+        df["date"] = pd.to_datetime(df["date"])
+        df["ym"] = df["date"].dt.strftime("%Y-%m")
+
+        this_df = df[df["ym"] == month]
+        prev_df = df[df["ym"] == prev_month]
+
+        total = int(this_df["amount"].sum())
+        prev_total = int(prev_df["amount"].sum())
+        diff = total - prev_total
+        percent = round(diff / prev_total * 100, 1) if prev_total > 0 else None
+
+        grouped = this_df.groupby("category")["amount"].sum()
+        by_category = [
+            {"category": int(cat), "total": int(amount)}
+            for cat, amount in grouped.items()
+        ]
+
+        return Response({
+            "month": month, "total": total, "by_category": by_category,
+            "prev_total": prev_total, "diff": diff, "percent": percent,
+        })
+
+
+# 来月予測：直近3ヶ月の移動平均で見込み額を返す
+class ForecastView(APIView):
+    def get(self, request):
+        # ① ユーザーの支出（日付と金額だけあればよい）
+        qs = Transaction.objects.filter(user=request.user).values("date", "amount")
+        df = pd.DataFrame(list(qs))
+
+        if df.empty:
+            return Response({"history": [], "forecast": 0})
+
+        # ② 月ごとの合計を出す
+        df["date"] = pd.to_datetime(df["date"])
+        df["ym"] = df["date"].dt.strftime("%Y-%m")
+        monthly = df.groupby("ym")["amount"].sum().sort_index()  # 月順に並べる
+
+        # ③ 月別の履歴（グラフ表示にも使える）
+        history = [{"month": ym, "total": int(total)} for ym, total in monthly.items()]
+
+        # ④ 直近3ヶ月の平均を「来月の予測」とする（移動平均）
+        recent = monthly.tail(3)        # 最後の3ヶ月ぶん
+        forecast = int(recent.mean())   # その平均
+
+        return Response({"history": history, "forecast": forecast})

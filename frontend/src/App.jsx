@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import CategoryPieChart from "./CategoryPieChart"; // ← 追加：作ったグラフ部品
 import AnimatedTotal from "./AnimatedTotal";
+import Analytics from "./Analytics";
 import "./App.css";
 
 function App() {
@@ -173,6 +174,9 @@ function App() {
 
       {/* カテゴリ別の円グラフ（transactions と categories を渡す） */}
       <CategoryPieChart transactions={transactions} categories={categories} />
+
+      {/* 分析（前月比・予測・月別推移）。token と transactions を渡す */}
+      <Analytics token={token} transactions={transactions} />
 
       <form onSubmit={handleSubmit} style={{ marginBottom: "1.5rem" }}>
         <select
