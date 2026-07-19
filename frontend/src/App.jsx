@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import CategoryPieChart from "./CategoryPieChart"; // ← 追加：作ったグラフ部品
+import AnimatedTotal from "./AnimatedTotal";
 import "./App.css";
 
 function App() {
@@ -163,6 +165,14 @@ function App() {
         ログアウト
       </button>
       <h1>貯めモン 支出履歴</h1>
+
+      {/* 全支出の合計を計算して、カウントアップ表示に渡す */}
+      <AnimatedTotal
+        total={transactions.reduce((sum, t) => sum + t.amount, 0)}
+      />
+
+      {/* カテゴリ別の円グラフ（transactions と categories を渡す） */}
+      <CategoryPieChart transactions={transactions} categories={categories} />
 
       <form onSubmit={handleSubmit} style={{ marginBottom: "1.5rem" }}>
         <select
