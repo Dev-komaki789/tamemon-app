@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from django.contrib.auth.models import User
-from .models import Category, Transaction
+from .models import Category, Transaction, Budget
 
 
 class CategorySerializer(serializers.ModelSerializer):
@@ -27,3 +27,10 @@ class RegisterSerializer(serializers.ModelSerializer):
             password=validated_data["password"],
         )
         return user
+    
+# 予算の翻訳係（モデル⇄JSON）
+class BudgetSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Budget
+        fields = ["id", "category", "month", "amount"]
+        # user は送らせず、サーバー側で自動セットするので fields に入れない

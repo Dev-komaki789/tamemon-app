@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import CategoryPieChart from "./CategoryPieChart"; // ← 追加：作ったグラフ部品
 import AnimatedTotal from "./AnimatedTotal";
 import Analytics from "./Analytics";
+import BudgetPanel from "./BudgetPanel"; // ← 追加
+
 import "./App.css";
 
 function App() {
@@ -177,6 +179,13 @@ function App() {
 
       {/* 分析（前月比・予測・月別推移）。token と transactions を渡す */}
       <Analytics token={token} transactions={transactions} />
+
+      {/* 予算設定＋使いすぎアラート */}
+      <BudgetPanel
+        token={token}
+        categories={categories}
+        transactions={transactions}
+      />
 
       <form onSubmit={handleSubmit} style={{ marginBottom: "1.5rem" }}>
         <select

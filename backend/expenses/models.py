@@ -42,3 +42,20 @@ class Transaction(models.Model):
 
     def __str__(self):
         return f"{self.date} {self.category.name} {self.amount}円"
+    
+# 予算（カテゴリ別・月別の予算額）
+class Budget(models.Model):
+    # 予算の持ち主。Budgetは新しい空テーブルなので null 不要（非null）
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="budgets")
+    # どのカテゴリの予算か
+    category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name="budgets")
+    month = models.CharField(max_length=7)          # 対象月 "2026-07" の形式
+    amount = models.PositiveIntegerField()          # 予算額
+
+    class Meta:
+        # 「同じユーザー・カテゴリ・月」の予算は1つだけ（重複防止）
+        unique_together = ("user", "category", "month")
+
+    def __str__(self):
+        return f"{self.month} {self.category.name} 予算{self.amount}円"
+

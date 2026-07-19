@@ -4,11 +4,12 @@ from rest_framework.response import Response             # JSONの返事を作�
 from rest_framework import status                        # 200,201,401… などのHTTPステータス番号の名前集
 from rest_framework.permissions import AllowAny          # 「未ログインでも許可」を指定するための許可クラス
 from rest_framework.authtoken.models import Token        # トークンを保存・発行するためのモデル
-from .models import Category, Transaction                # 自作のモデル（データの設計図）
+from .models import Category, Transaction,Budget             # 自作のモデル（データの設計図）
 from .serializers import (                               # 自作の翻訳係（モデル⇄JSON＋入力検査）
     CategorySerializer,
     TransactionSerializer,
     RegisterSerializer,
+    BudgetSerializer,
 )
 
 
@@ -48,3 +49,16 @@ class RegisterView(APIView):
         user = serializer.save()                            # ユーザー作成（パスワードは暗号化保存）
         token, _ = Token.objects.get_or_create(user=user)  # トークン発行（無ければ作る）
         return Response({"token": token.key}, status=status.HTTP_201_CREATED)  # トークンを返す
+
+# 予算のCRUD窓口（Transaction と同じ型）
+class BudgetViewSet(viewsets.ModelViewSet):
+    queryset = Budget.objects.all()          # ルーターのURL名決定用
+    serializer_class = BudgetSerializer
+
+    # 自分の予算だけ対象にする
+    def get_queryset(self):
+        return Budget.objects.filter(user=self.request.user)
+
+    # 保存時に持ち主を自動セット
+    def perform_create(self, serializer):
+        serializer.save(user=self.request.user)

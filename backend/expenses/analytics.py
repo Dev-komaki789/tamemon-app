@@ -3,7 +3,8 @@ import pandas as pd
 from django.utils import timezone
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from .models import Transaction
+from .models import Transaction, Budget   # ← Budget を追加
+
 
 
 # 月次サマリー：合計・カテゴリ別・前月比を返す
@@ -67,3 +68,43 @@ class ForecastView(APIView):
         forecast = int(recent.mean())   # その平均
 
         return Response({"history": history, "forecast": forecast})
+
+
+# 予算 vs 実績：カテゴリごとの使いすぎ判定を返す
+class BudgetStatusView(APIView):
+    def get(self, request):
+        # 対象月（指定が無ければ今月）
+        month = request.query_params.get("month") or timezone.now().strftime("%Y-%m")
+
+        # ① その月の予算（自分のぶん）を取得
+        budgets = Budget.objects.filter(user=request.user, month=month).values("category", "amount")
+
+        # ② 自分の支出を取得し、その月のカテゴリ別実支出を集計
+        qs = Transaction.objects.filter(user=request.user).values("date", "amount", "category")
+        df = pd.DataFrame(list(qs))
+
+        spent_by_cat = {}  # {カテゴリid: 実支出額}
+        if not df.empty:
+            df["date"] = pd.to_datetime(df["date"])
+            df["ym"] = df["date"].dt.strftime("%Y-%m")
+            this_df = df[df["ym"] == month]                       # その月だけ
+            grouped = this_df.groupby("category")["amount"].sum() # カテゴリ別合計
+            spent_by_cat = {int(cat): int(amt) for cat, amt in grouped.items()}
+
+        # ③ 予算ごとに、実支出と突き合わせる
+        result = []
+        for b in budgets:
+            cat = b["category"]
+            budget_amount = b["amount"]
+            spent = spent_by_cat.get(cat, 0)  # 支出が無ければ0
+            result.append({
+                "category": cat,
+                "budget": budget_amount,
+                "spent": spent,
+                "remaining": budget_amount - spent,               # 残り（マイナスなら超過）
+                "over": spent > budget_amount,                    # 使いすぎか（true/false）
+                "percent": round(spent / budget_amount * 100, 1)  # 消化率（%）
+                if budget_amount > 0 else None,
+            })
+
+        return Response({"month": month, "budgets": result})
