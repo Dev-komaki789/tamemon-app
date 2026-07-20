@@ -1,0 +1,108 @@
+/* ===== お着替え画面 固有スタイル ===== */
+.cl-preview {
+  text-align: center;
+  background: linear-gradient(135deg, #ffe6c2, #f6f0e6);
+  border-radius: 24px;
+  padding: 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 12px 26px -16px rgba(74, 62, 53, 0.3);
+}
+.cl-preview-char {
+  position: relative;
+  display: inline-block;
+  font-size: 80px;
+  line-height: 1;
+}
+.cl-preview-item {
+  position: absolute;
+  top: -10px;
+  right: -14px;
+  font-size: 40px;
+}
+.cl-preview-name {
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* タブ */
+.cl-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.cl-tab {
+  flex: 1;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 4px;
+  transition: all 0.15s ease;
+}
+.cl-tab.is-active {
+  color: #fff;
+  background: linear-gradient(135deg, #8a6a3e, #6f5531);
+  border-color: transparent;
+}
+
+/* グリッド（3列）*/
+.cl-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.cl-card {
+  position: relative;
+  border: 2px solid var(--line);
+  background: var(--card);
+  border-radius: 18px;
+  padding: 14px 6px;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.1s ease;
+}
+.cl-card:active {
+  transform: scale(0.95);
+}
+.cl-card.is-equipped {
+  border-color: var(--brown);
+  background: #fff6e9;
+}
+.cl-card.is-locked {
+  opacity: 0.65;
+}
+.cl-card-emoji {
+  font-size: 34px;
+  line-height: 1;
+}
+.cl-card-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.cl-card-badge {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  background: #6f5531;
+  border-radius: 999px;
+  padding: 3px 8px;
+}

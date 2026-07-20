@@ -1,0 +1,218 @@
+/* ===== 入力画面 固有スタイル =====
+   共通のトークン・土台・下部ナビは cozy.css 側。 */
+
+/* ヘッダー左のうさぎアイコン */
+.es-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--orange);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+
+/* 成功トースト */
+.es-toast {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--mint-bg);
+  color: var(--mint-text);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 999px;
+  box-shadow: 0 10px 24px -10px rgba(74, 62, 53, 0.4);
+  z-index: 30;
+}
+
+/* ---- 金額表示カード ---- */
+.es-amount-card {
+  background: #ffffff;
+  border-radius: 26px;
+  padding: 22px;
+  text-align: center;
+  box-shadow: 0 14px 30px -16px rgba(74, 62, 53, 0.25);
+}
+.es-amount-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+.es-amount-value {
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: 6px;
+}
+.es-yen {
+  font-size: 26px;
+  color: var(--brown);
+  margin-right: 4px;
+}
+
+/* ---- カテゴリチップ（横スクロール）---- */
+.es-chips {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 18px 2px;
+  scrollbar-width: none; /* Firefox：スクロールバー非表示 */
+}
+.es-chips::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+.es-chip {
+  flex: 0 0 auto;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px; /* アイコンと文字の間隔を広げ、影が文字に被らないように */
+  padding: 0;
+  color: var(--muted);
+}
+.es-chip-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  opacity: 0.55; /* 未選択は少し薄く */
+  border: 3px solid transparent;
+  transition: all 0.2s ease;
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.5);
+}
+.es-chip-name {
+  font-size: 12px;
+  font-weight: 600;
+  position: relative; /* 影より前面に */
+  z-index: 1;
+}
+.es-chip.is-active {
+  color: var(--text);
+}
+.es-chip.is-active .es-chip-icon {
+  opacity: 1;
+  border-color: #ffffff;
+  /* 影は小さめ＝下の文字に被らない */
+  box-shadow: 0 4px 9px -5px rgba(74, 62, 53, 0.3);
+  transform: translateY(-2px);
+}
+
+/* ---- 日付・メモのピル入力 ---- */
+.es-field {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  position: relative;
+}
+.es-field-icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 999px;
+  background: #f3ece0;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+.es-field-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.es-field-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+.es-field-value {
+  font-size: 15px;
+  font-weight: 700;
+}
+/* 日付：ピル全体をタップ領域にするため input を透明で重ねる */
+.es-date-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+/* メモ：見た目に馴染ませた素の入力 */
+.es-memo-input {
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  padding: 2px 0;
+  outline: none;
+  width: 100%;
+}
+.es-memo-input::placeholder {
+  color: #c3b8a8;
+  font-weight: 500;
+}
+
+/* ---- 電卓キーパッド ---- */
+.es-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+.es-key {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 18px;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  padding: 16px 0;
+  cursor: pointer;
+  box-shadow: 0 6px 14px -10px rgba(74, 62, 53, 0.4);
+  transition: transform 0.08s ease, background 0.15s ease;
+}
+.es-key:active {
+  transform: scale(0.96);
+  background: #f6efe4;
+}
+.es-key-del {
+  color: var(--coral-text);
+}
+
+/* ---- 追加ボタン ---- */
+.es-submit {
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #4d7a5a, #3e674e);
+  color: #fff;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  padding: 18px 0;
+  cursor: pointer;
+  box-shadow: 0 14px 26px -12px rgba(62, 103, 78, 0.7);
+  transition: transform 0.08s ease, opacity 0.2s ease;
+}
+.es-submit:active {
+  transform: scale(0.99);
+}
+.es-submit:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}

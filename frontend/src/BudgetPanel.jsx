@@ -59,14 +59,7 @@ function BudgetPanel({ token, categories, transactions }) {
   };
 
   return (
-    <div
-      style={{
-        margin: "1.5rem 0",
-        padding: "1rem",
-        border: "1px solid #ddd",
-        borderRadius: "8px",
-      }}
-    >
+    <div className="card">
       <h2>💴 予算（{month}）</h2>
 
       {/* 予算設定フォーム */}

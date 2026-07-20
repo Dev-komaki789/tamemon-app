@@ -59,3 +59,65 @@ class Budget(models.Model):
     def __str__(self):
         return f"{self.month} {self.category.name} 予算{self.amount}円"
 
+
+# ============================================================
+# ここから育成ゲーム（コイン経済）用のモデル
+# ============================================================
+
+# プレイヤーの「財布」＝ユーザー1人につき1つ（1対1）
+class PlayerProfile(models.Model):
+    # OneToOneField = 「1ユーザーにつき1プロフィール」を保証する関係
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name="profile",  # user.profile でその人の財布を取り出せる
+    )
+    coins = models.PositiveIntegerField(default=500)  # 所持コイン（初期500・マイナス禁止）
+    xp = models.PositiveIntegerField(default=0)       # 経験値（今回は器だけ用意）
+
+    def __str__(self):
+        return f"{self.user.username} coins={self.coins}"
+
+
+# ショップの売り物カタログ（1行＝1商品＝1つの3Dモデル）
+class ShopItem(models.Model):
+    # カテゴリの選択肢（どうぶつ / しょくぶつ / ロボット / その他）
+    CATEGORY_CHOICES = [
+        ("animal", "どうぶつ"),
+        ("plant", "しょくぶつ"),
+        ("robot", "ロボット"),
+        ("other", "その他"),
+    ]
+    name = models.CharField(max_length=50)                    # 商品名（＝モデル名）
+    price = models.PositiveIntegerField()                    # 値段（コイン）
+    emoji = models.CharField(max_length=8, default="🎁")     # 一覧サムネ用の絵文字
+    category = models.CharField(
+        max_length=20, choices=CATEGORY_CHOICES, default="animal"
+    )
+    model = models.CharField(max_length=200, blank=True)     # 3Dモデルのパス（例 /models/robot.glb）
+
+    def __str__(self):
+        return f"{self.name}（{self.price}コイン）"
+
+
+# 所持品＝「誰がどの商品を持っているか」を表す1行
+class OwnedItem(models.Model):
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="owned_items",  # user.owned_items でその人の所持品一覧
+    )
+    item = models.ForeignKey(
+        ShopItem,
+        on_delete=models.CASCADE,
+        related_name="owners",       # item.owners でその商品の所有者一覧
+    )
+    acquired_at = models.DateTimeField(auto_now_add=True)  # 入手日時（自動記録）
+
+    class Meta:
+        # 「同じ人が同じ商品を二重に持つ」ことを禁止（1つだけ）
+        unique_together = ("user", "item")
+
+    def __str__(self):
+        return f"{self.user.username} が {self.item.name} を所持"
+

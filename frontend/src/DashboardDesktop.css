@@ -1,0 +1,337 @@
+/* ===== PC版ダッシュボード 固有スタイル ===== */
+.dd-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.dd-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+}
+.dd-levelbadge {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mint-text);
+}
+
+/* 2カラム（部屋 / サイド）*/
+.dd-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 22px;
+  align-items: start;
+}
+
+/* 部屋 */
+.dd-room {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #f3e6c8;
+  box-shadow: 0 16px 34px -18px rgba(74, 62, 53, 0.35);
+  aspect-ratio: 3 / 4;
+}
+.dd-room img,
+.dd-room video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* アニメ切り替えピル（部屋の下部中央）*/
+.dd-anim-switch {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  background: rgba(255, 253, 249, 0.85);
+  backdrop-filter: blur(6px);
+  border-radius: 999px;
+  padding: 5px;
+  box-shadow: 0 8px 18px -10px rgba(74, 62, 53, 0.4);
+}
+.dd-anim-btn {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  background: none;
+  border-radius: 999px;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.dd-anim-btn.is-active {
+  color: #fff;
+  background: linear-gradient(135deg, #8a6a3e, #6f5531);
+}
+.dd-room-fab {
+  position: absolute;
+  right: 16px;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 1;
+  background: rgba(255, 253, 249, 0.95);
+  box-shadow: 0 8px 18px -8px rgba(74, 62, 53, 0.5);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.dd-room-fab.is-primary {
+  top: 16px;
+  background: #3e674e;
+}
+.dd-room-fab:not(.is-primary) {
+  top: 74px;
+  background: var(--orange);
+}
+
+/* サイド */
+.dd-side {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.dd-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: 0 12px 26px -20px rgba(74, 62, 53, 0.3);
+}
+.dd-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.dd-card-head h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+}
+.dd-month {
+  font-size: 13px;
+  color: var(--muted);
+}
+.dd-muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+.dd-link {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mint-text);
+}
+
+/* 収支の2ピル */
+.dd-stats {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.dd-stat {
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dd-stat.is-accent {
+  background: linear-gradient(135deg, #eaf6ee, #f4faf6);
+  border-color: transparent;
+}
+.dd-stat-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+.dd-stat-value {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* 予算バー */
+.dd-budget {
+  margin-top: 10px;
+}
+.dd-budget-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.dd-budget-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+.dd-budget-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--orange-deep), var(--orange));
+}
+.dd-budget-fill.is-over {
+  background: var(--coral-text);
+}
+
+/* 記録＋カレンダーの行 */
+.dd-row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.dd-recent-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.dd-recent-item:last-child {
+  border-bottom: none;
+}
+.dd-recent-icon {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+}
+.dd-recent-name {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dd-recent-amt {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--coral-text);
+}
+
+/* ミニカレンダー */
+.dd-cal-week,
+.dd-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  text-align: center;
+}
+.dd-cal-week {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.dd-cal-day {
+  font-size: 12px;
+  padding: 5px 0;
+  border-radius: 8px;
+  position: relative;
+  color: var(--text);
+}
+.dd-cal-day.is-today {
+  background: var(--orange);
+  font-weight: 800;
+}
+.dd-cal-day.has-dot::after {
+  content: "";
+  position: absolute;
+  bottom: 1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--orange-deep);
+}
+
+/* ---- 狭い画面（PCだが横幅が足りない時）は縦積みに ---- */
+@media (max-width: 1200px) {
+  .dd-grid {
+    grid-template-columns: 1fr; /* 部屋とサイドを縦に積む */
+  }
+  .dd-room {
+    aspect-ratio: 16 / 9; /* 縦積み時は横長にして高さを抑える */
+    max-height: 320px;
+  }
+}
+@media (max-width: 760px) {
+  .dd-row2 {
+    grid-template-columns: 1fr; /* 記録とカレンダーも縦積み */
+  }
+}
+
+/* 下部バナー */
+.dd-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 22px;
+  background: linear-gradient(135deg, #fff3e0, #fffaf3);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 16px 20px;
+}
+.dd-banner-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--orange);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+.dd-banner-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.dd-banner-text strong {
+  font-size: 14px;
+}
+.dd-banner-text span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.dd-banner-btn {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  background: #6f5531;
+  border-radius: 999px;
+  padding: 10px 22px;
+}

@@ -1,0 +1,171 @@
+/* ===== ホーム＝部屋 固有スタイル =====
+   共通のトークン・フォント・下部ナビは cozy.css 側。
+   .hs-stage が「部屋のレイヤー」。将来ここを Spline のキャンバスに差し替える。 */
+
+.hs-stage {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  height: 100vh;
+  overflow: hidden;
+  background: #f3e6c8; /* 画像読み込み前の下地（部屋の壁色に近い） */
+}
+
+/* 部屋の画像（将来 Spline に置き換え）。全面をカバー */
+.hs-room {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* すべてのUIは部屋の上に重ねる（画像より前面）*/
+.hs-top,
+.hs-actions,
+.hs-bottomcta {
+  position: absolute;
+  z-index: 2;
+}
+
+/* ---- 上部：コイン・気分ピル ---- */
+.hs-top {
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+}
+.hs-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 253, 249, 0.9);
+  backdrop-filter: blur(6px);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 15px;
+  color: var(--text);
+  box-shadow: 0 8px 18px -10px rgba(74, 62, 53, 0.5);
+}
+.hs-pill strong {
+  font-weight: 800;
+}
+.hs-pill small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.hs-pill-icon {
+  font-size: 16px;
+}
+
+/* ---- 右：縦アクションボタン ---- */
+.hs-actions {
+  top: 84px;
+  right: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch; /* 各ピルの幅を最大幅に揃える */
+  gap: 12px;
+}
+/* ボタン本体＝白い角丸フレーム。中にアイコンとラベルを縦に収める */
+.hs-action {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(6px);
+  border-radius: 18px;
+  box-shadow: 0 8px 18px -8px rgba(74, 62, 53, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 12px;
+  transition: transform 0.1s ease;
+}
+.hs-action:active {
+  transform: scale(0.93);
+}
+.hs-action-icon {
+  font-size: 22px;
+  line-height: 1;
+}
+/* ラベルは枠の中。1行固定で折り返さない */
+.hs-action-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* ---- 下部：うさぎの一言＋家計簿ボタン（ナビの上に置く）---- */
+.hs-bottomcta {
+  left: 16px;
+  right: 16px;
+  bottom: 92px; /* 下部ナビのぶん空ける */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* アニメ切り替えボタン（3シチュエーションのピル群） */
+.hs-anim-switch {
+  display: flex;
+  gap: 6px;
+  background: rgba(255, 253, 249, 0.85);
+  backdrop-filter: blur(6px);
+  border-radius: 999px;
+  padding: 5px;
+  box-shadow: 0 8px 18px -10px rgba(74, 62, 53, 0.4);
+}
+.hs-anim-btn {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  background: none;
+  border-radius: 999px;
+  padding: 7px 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+.hs-anim-btn.is-active {
+  color: #fff;
+  background: linear-gradient(135deg, #8a6a3e, #6f5531);
+}
+.hs-speech {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 12px 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--text);
+  box-shadow: 0 10px 22px -12px rgba(74, 62, 53, 0.45);
+  max-width: 320px;
+}
+.hs-ledger {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #8a6a3e, #6f5531);
+  border-radius: 999px;
+  padding: 13px 26px;
+  box-shadow: 0 12px 24px -10px rgba(111, 85, 49, 0.65);
+  transition: transform 0.1s ease;
+}
+.hs-ledger:active {
+  transform: scale(0.98);
+}

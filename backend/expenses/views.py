@@ -4,13 +4,27 @@ from rest_framework.response import Response             # JSONの返事を作�
 from rest_framework import status                        # 200,201,401… などのHTTPステータス番号の名前集
 from rest_framework.permissions import AllowAny          # 「未ログインでも許可」を指定するための許可クラス
 from rest_framework.authtoken.models import Token        # トークンを保存・発行するためのモデル
-from .models import Category, Transaction,Budget             # 自作のモデル（データの設計図）
+from django.shortcuts import get_object_or_404           # 無ければ404を返す便利関数
+from django.db import transaction as db_transaction      # DBの「一括処理（途中で失敗したら全部取消）」用
+from .models import (                                    # 自作のモデル（データの設計図）
+    Category,
+    Transaction,
+    Budget,
+    PlayerProfile,
+    ShopItem,
+    OwnedItem,
+)
 from .serializers import (                               # 自作の翻訳係（モデル⇄JSON＋入力検査）
     CategorySerializer,
     TransactionSerializer,
     RegisterSerializer,
     BudgetSerializer,
+    PlayerProfileSerializer,
+    ShopItemSerializer,
 )
+
+# 記録1件でもらえるコイン
+COINS_PER_RECORD = 10
 
 
 class CategoryViewSet(viewsets.ModelViewSet):
@@ -35,9 +49,13 @@ class TransactionViewSet(viewsets.ModelViewSet):
     def get_queryset(self):
         return Transaction.objects.filter(user=self.request.user).order_by("-date")
 
-    # 新規作成時、持ち主をログイン中ユーザーにする
+    # 新規作成時、持ち主をログイン中ユーザーにする＋記録のごほうびにコインを付与
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
+        # その人の財布を用意（無ければ作る）してコインを加算
+        profile, _ = PlayerProfile.objects.get_or_create(user=self.request.user)
+        profile.coins += COINS_PER_RECORD
+        profile.save()
 
 
 class RegisterView(APIView):
@@ -62,3 +80,56 @@ class BudgetViewSet(viewsets.ModelViewSet):
     # 保存時に持ち主を自動セット
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
+
+
+# ============================================================
+# 育成ゲーム（コイン経済）の窓口
+# ============================================================
+
+# 自分の財布（コイン・XP）を返す
+class ProfileView(APIView):
+    def get(self, request):
+        # 無ければ作る（初期コイン500）→ 既存ユーザーも初回アクセスで自動作成される
+        profile, _ = PlayerProfile.objects.get_or_create(user=request.user)
+        return Response(PlayerProfileSerializer(profile).data)
+
+
+# ショップの商品一覧（購入済みフラグ付き）
+class ShopItemListView(APIView):
+    def get(self, request):
+        items = ShopItem.objects.all().order_by("price")  # 安い順
+        # owned の計算に「今のユーザー」が必要なので context で request を渡す
+        serializer = ShopItemSerializer(
+            items, many=True, context={"request": request}
+        )
+        return Response(serializer.data)
+
+
+# 購入：コインを確認 → 足りれば減算＋所持品に追加
+class PurchaseView(APIView):
+    def post(self, request):
+        # 買いたい商品のidを受け取る（例: {"item": 3}）
+        item = get_object_or_404(ShopItem, id=request.data.get("item"))
+        profile, _ = PlayerProfile.objects.get_or_create(user=request.user)
+
+        # すでに持っている？
+        if OwnedItem.objects.filter(user=request.user, item=item).exists():
+            return Response(
+                {"detail": "すでに持っています"},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        # コインは足りる？
+        if profile.coins < item.price:
+            return Response(
+                {"detail": "コインが足りません"},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        # 「コイン減算」と「所持品追加」はセット。途中で失敗したら両方取り消す
+        with db_transaction.atomic():
+            profile.coins -= item.price
+            profile.save()
+            OwnedItem.objects.create(user=request.user, item=item)
+
+        # 買った後の残高を返す（フロントの表示更新に使う）
+        return Response({"coins": profile.coins, "item": item.id})

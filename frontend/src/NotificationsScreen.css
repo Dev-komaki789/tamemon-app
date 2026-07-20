@@ -1,0 +1,58 @@
+/* ===== 通知画面 固有スタイル ===== */
+.nt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.nt-item {
+  display: flex;
+  gap: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px 16px;
+  box-shadow: 0 10px 22px -18px rgba(74, 62, 53, 0.3);
+}
+.nt-item.is-unread {
+  background: #fff7ec; /* 未読はほんのり色づけ */
+}
+.nt-icon {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 999px;
+  background: var(--orange);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+.nt-body {
+  flex: 1;
+  min-width: 0;
+}
+.nt-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+.nt-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--coral-text);
+  flex: 0 0 8px;
+}
+.nt-text {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-top: 3px;
+}
+.nt-time {
+  font-size: 11px;
+  color: #b3a795;
+  margin-top: 5px;
+}

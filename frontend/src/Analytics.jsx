@@ -30,14 +30,7 @@ function Analytics({ token, transactions }) {
   if (!summary || !forecast) return <p>分析を読み込み中...</p>;
 
   return (
-    <div
-      style={{
-        margin: "1.5rem 0",
-        padding: "1rem",
-        border: "1px solid #ddd",
-        borderRadius: "8px",
-      }}
-    >
+    <div className="card">
       <h2>📊 分析</h2>
 
       {/* 今月の合計 */}

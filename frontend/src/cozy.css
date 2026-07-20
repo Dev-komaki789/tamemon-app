@@ -1,0 +1,146 @@
+/* ===== Kakeibo Cozy 共通スタイル =====
+   全画面で共有するデザイントークン・土台レイアウト・下部ナビ。
+   色などは .cozy 配下にCSS変数で閉じ込め、旧画面には影響させない。 */
+.cozy {
+  --cream: #faf7f2; /* 背景（ベース） */
+  --card: #fffdf9; /* カード（白に近いクリーム） */
+  --text: #4a3e35; /* 文字：チョコブラウン（純黒は使わない） */
+  --muted: #8c7f70; /* 補助テキスト */
+  --line: #efe7db; /* 区切り線・バーの下地 */
+  --orange: #ffd8a8; /* パステルオレンジ */
+  --orange-deep: #f0b26b;
+  --mint: #bfedcd; /* ミント */
+  --mint-bg: #d9f0e0;
+  --mint-text: #3e674e;
+  --coral-bg: #ffdada; /* コーラル（注意） */
+  --coral-text: #b4524f;
+  --error: #ba1a1a;
+  --brown: #6f5531; /* 主要ボタンの濃い茶 */
+
+  min-height: 100vh;
+  background: var(--cream);
+  color: var(--text);
+  /* 数字/英字=Jakarta、日本語=Zen Maru Gothic（丸ゴシック） */
+  font-family: "Plus Jakarta Sans", "Zen Maru Gothic", system-ui, sans-serif;
+  display: flex;
+  justify-content: center;
+}
+
+/* スマホ幅に寄せて中央に置く（モックアップと同じ縦長レイアウト） */
+.cozy-screen {
+  width: 100%;
+  max-width: 440px;
+  padding: 16px 20px 100px; /* 下は共通ナビのぶん空ける */
+  position: relative;
+}
+
+/* ---- 共通ヘッダー ---- */
+.cozy-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 4px 18px;
+}
+.cozy-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.cozy-header-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+/* ---- 下部ナビ（全画面共通・ピル型・中央のボタンを浮かせる）---- */
+.cozy-nav {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 28px);
+  max-width: 412px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 10px;
+  box-shadow: 0 16px 34px -16px rgba(74, 62, 53, 0.4);
+  z-index: 20;
+}
+.cozy-nav-item {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column; /* アイコンの上にラベル（縦） */
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px;
+  transition: color 0.2s ease;
+  white-space: nowrap; /* ラベルを1行に固定 */
+}
+.cozy-nav-item .cozy-nav-emoji {
+  font-size: 20px;
+}
+.cozy-nav-item.is-active {
+  color: var(--text);
+}
+.cozy-nav-add {
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #8a6a3e, #6f5531);
+  color: #fff;
+  font-size: 26px;
+  margin-top: -22px; /* 上に浮かせる */
+  box-shadow: 0 10px 20px -6px rgba(111, 85, 49, 0.6);
+  gap: 0;
+  padding: 0;
+  justify-content: center; /* ＋を上下中央に */
+}
+.cozy-nav-add.is-active {
+  color: #fff;
+}
+
+/* ---- 月切り替えバー（共通）---- */
+.month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.month-nav-label {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text);
+  min-width: 120px;
+  text-align: center;
+}
+.month-nav-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-family: inherit;
+}
+.month-nav-btn:active {
+  transform: scale(0.94);
+}

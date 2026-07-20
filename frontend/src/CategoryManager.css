@@ -1,0 +1,135 @@
+/* ===== カテゴリ編集UI ===== */
+.cmgr {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* 追加フォーム */
+.cm-add {
+  background: linear-gradient(135deg, #ffe6c2, #f6f0e6);
+  border-radius: 22px;
+  padding: 18px 20px;
+  box-shadow: 0 12px 26px -18px rgba(74, 62, 53, 0.3);
+}
+.cm-add-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.cm-input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--text);
+  background: #fff;
+  outline: none;
+}
+.cm-input:focus {
+  border-color: var(--orange-deep);
+}
+
+/* 色スウォッチ */
+.cm-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+.cm-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 3px solid transparent;
+  cursor: pointer;
+  padding: 0;
+}
+.cm-swatch.is-on {
+  border-color: var(--text);
+}
+
+.cm-add-btn {
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #8a6a3e, #6f5531);
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 12px 0;
+  cursor: pointer;
+  box-shadow: 0 10px 20px -10px rgba(111, 85, 49, 0.6);
+}
+
+/* 一覧 */
+.cm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cm-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: 0 10px 22px -18px rgba(74, 62, 53, 0.3);
+}
+.cm-row.is-editing {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+.cm-dot {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+.cm-name {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+.cm-icon-btn {
+  border: none;
+  background: #f3ece0;
+  border-radius: 999px;
+  width: 36px;
+  height: 36px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.cm-row-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+.cm-btn {
+  border: none;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 20px;
+  cursor: pointer;
+  background: #efe7db;
+  color: var(--muted);
+}
+.cm-btn.is-primary {
+  background: linear-gradient(135deg, #8a6a3e, #6f5531);
+  color: #fff;
+}

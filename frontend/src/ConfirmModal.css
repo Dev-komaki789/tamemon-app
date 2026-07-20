@@ -1,0 +1,102 @@
+/* ===== 購入確認モーダル ===== */
+.cm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  /* デザイン指針のグラスモーフィズム：クリーム色を薄く敷いて背景をぼかす */
+  background: rgba(74, 62, 53, 0.35);
+  backdrop-filter: blur(4px);
+}
+.cm-card {
+  width: 100%;
+  max-width: 320px;
+  background: #fffdf9;
+  border-radius: 26px;
+  padding: 26px 24px;
+  text-align: center;
+  box-shadow: 0 24px 60px -20px rgba(74, 62, 53, 0.5);
+  /* フォントを念のため指定（.cozy の外に出ても崩れないように） */
+  font-family: "Plus Jakarta Sans", "Zen Maru Gothic", system-ui, sans-serif;
+  color: #4a3e35;
+}
+.cm-emoji {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 12px;
+  border-radius: 999px;
+  background: #ffe6c2;
+  display: grid;
+  place-items: center;
+  font-size: 44px;
+}
+/* 3Dプレビュー */
+.cm-preview {
+  width: 100%;
+  height: 200px;
+  margin: 0 auto 12px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #fff5e8, #f0ede9);
+}
+.cm-name {
+  font-size: 18px;
+  font-weight: 800;
+}
+.cm-price {
+  font-size: 16px;
+  font-weight: 800;
+  color: #6f5531;
+  margin-top: 4px;
+}
+.cm-balance {
+  font-size: 13px;
+  color: #8c7f70;
+  margin-top: 10px;
+}
+.cm-short {
+  font-size: 13px;
+  font-weight: 700;
+  color: #b4524f;
+  background: #ffdada;
+  border-radius: 999px;
+  padding: 6px 12px;
+  margin-top: 10px;
+  display: inline-block;
+}
+.cm-question {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 16px 0 18px;
+}
+.cm-actions {
+  display: flex;
+  gap: 12px;
+}
+.cm-cancel,
+.cm-ok {
+  flex: 1;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 13px 0;
+}
+.cm-cancel {
+  background: #efe7db;
+  color: #8c7f70;
+}
+.cm-ok {
+  background: linear-gradient(135deg, #8a6a3e, #6f5531);
+  color: #fff;
+  box-shadow: 0 10px 20px -8px rgba(111, 85, 49, 0.6);
+}
+.cm-ok:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}

@@ -1,0 +1,113 @@
+/* ===== ログイン／新規登録画面 ===== */
+.login {
+  min-height: 100vh;
+  background: #faf7f2;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  font-family: "Plus Jakarta Sans", "Zen Maru Gothic", system-ui, sans-serif;
+  color: #4a3e35;
+}
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  background: #fffdf9;
+  border: 1px solid #efe7db;
+  border-radius: 28px;
+  padding: 36px 28px;
+  text-align: center;
+  box-shadow: 0 24px 60px -24px rgba(74, 62, 53, 0.35);
+}
+.login-mascot {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffe6c2, #ffd8a8);
+  display: grid;
+  place-items: center;
+  font-size: 46px;
+}
+.login-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.login-sub {
+  margin: 4px 0 22px;
+  font-size: 13px;
+  color: #8c7f70;
+}
+
+/* タブ */
+.login-tabs {
+  display: flex;
+  gap: 6px;
+  background: #f3ece0;
+  border-radius: 999px;
+  padding: 5px;
+  margin-bottom: 18px;
+}
+.login-tabs button {
+  flex: 1;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #8c7f70;
+  border-radius: 999px;
+  padding: 10px 0;
+}
+.login-tabs button.is-active {
+  background: #fffdf9;
+  color: #4a3e35;
+  box-shadow: 0 6px 14px -8px rgba(74, 62, 53, 0.4);
+}
+
+/* 入力 */
+.login-input {
+  width: 100%;
+  border: 1px solid #efe7db;
+  border-radius: 14px;
+  padding: 13px 16px;
+  font-family: inherit;
+  font-size: 15px;
+  color: #4a3e35;
+  background: #fff;
+  outline: none;
+  margin-bottom: 12px;
+}
+.login-input:focus {
+  border-color: #f0b26b;
+  box-shadow: 0 0 0 3px rgba(240, 178, 107, 0.2);
+}
+.login-error {
+  background: #ffdada;
+  color: #b4524f;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 12px;
+  padding: 9px 12px;
+  margin-bottom: 12px;
+}
+.login-submit {
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #8a6a3e, #6f5531);
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 15px 0;
+  cursor: pointer;
+  box-shadow: 0 12px 24px -10px rgba(111, 85, 49, 0.6);
+  margin-top: 4px;
+}
+.login-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

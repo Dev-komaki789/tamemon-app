@@ -1,0 +1,152 @@
+/* ===== ショップ画面 固有スタイル =====
+   共通のトークン・土台・下部ナビは cozy.css 側。 */
+
+/* ヘッダーのコイン残高ピル */
+.shop-coins {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 16px;
+  box-shadow: 0 8px 18px -12px rgba(74, 62, 53, 0.4);
+}
+.shop-coins strong {
+  font-size: 16px;
+  font-weight: 800;
+}
+.shop-coins small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ---- マスコットのひとこと ---- */
+.shop-mascot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.shop-mascot-avatar {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  border-radius: 999px;
+  background: var(--orange);
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+}
+.shop-mascot-bubble {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 12px 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  box-shadow: 0 8px 18px -12px rgba(74, 62, 53, 0.3);
+}
+
+/* ---- フィルタタブ ---- */
+.shop-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.shop-tab {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 18px;
+  transition: all 0.15s ease;
+}
+.shop-tab.is-active {
+  color: #fff;
+  background: linear-gradient(135deg, #8a6a3e, #6f5531);
+  border-color: transparent;
+}
+
+/* ---- 商品グリッド（2列）---- */
+.shop-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.shop-card {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 10px;
+  box-shadow: 0 10px 22px -16px rgba(74, 62, 53, 0.35);
+  transition: transform 0.1s ease;
+}
+.shop-card:active {
+  transform: scale(0.97);
+}
+.shop-card.is-locked {
+  opacity: 0.7;
+}
+
+/* サムネ */
+.shop-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 10px;
+}
+.shop-thumb-emoji {
+  font-size: 52px;
+  line-height: 1;
+}
+
+/* バッジ（サムネ右上）*/
+.shop-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.shop-badge.is-owned {
+  background: var(--mint-bg);
+  color: var(--mint-text);
+}
+.shop-badge.is-new {
+  background: #6f5531;
+  color: #fff;
+}
+
+/* 名前・値段 */
+.shop-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 2px;
+}
+.shop-price {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--brown);
+  padding: 4px 2px 2px;
+}
