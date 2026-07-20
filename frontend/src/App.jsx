@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { API } from "./config";
 import CategoryPieChart from "./CategoryPieChart"; // ← 追加：作ったグラフ部品
 import AnimatedTotal from "./AnimatedTotal";
 import Analytics from "./Analytics";
@@ -71,21 +72,21 @@ function App() {
 
   // 支出一覧を取得（トークン付き）
   const loadTransactions = () => {
-    fetch("http://127.0.0.1:8000/api/transactions/", { headers: authHeaders() })
+    fetch(`${API}/api/transactions/`, { headers: authHeaders() })
       .then((res) => res.json())
       .then((data) => setTransactions(data));
   };
 
   // カテゴリ一覧を取得（トークン付き）
   const loadCategories = () => {
-    fetch("http://127.0.0.1:8000/api/categories/", { headers: authHeaders() })
+    fetch(`${API}/api/categories/`, { headers: authHeaders() })
       .then((res) => res.json())
       .then((data) => setCategories(data));
   };
 
   // 自分の財布（コイン）を取得
   const loadProfile = () => {
-    fetch("http://127.0.0.1:8000/api/profile/", { headers: authHeaders() })
+    fetch(`${API}/api/profile/`, { headers: authHeaders() })
       .then((res) => res.json())
       .then((data) => setCoins(data.coins))
       .catch(() => {});
@@ -93,7 +94,7 @@ function App() {
 
   // ずかん用のモデル一覧を取得（デモ版なので全モデルを開放して表示）
   const loadOwned = () => {
-    fetch("http://127.0.0.1:8000/api/shop/items/", { headers: authHeaders() })
+    fetch(`${API}/api/shop/items/`, { headers: authHeaders() })
       .then((res) => res.json())
       .then((items) => {
         const models = items.map((it) => ({
@@ -131,7 +132,7 @@ function App() {
 
   // ===== ログイン（Promiseを返す：失敗時は reject）=====
   const doLogin = (username, password) =>
-    fetch("http://127.0.0.1:8000/api/auth/login/", {
+    fetch(`${API}/api/auth/login/`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ username, password }),
@@ -143,7 +144,7 @@ function App() {
 
   // ===== 新規登録（成功するとそのままログイン状態に）=====
   const doRegister = (username, password) =>
-    fetch("http://127.0.0.1:8000/api/auth/register/", {
+    fetch(`${API}/api/auth/register/`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ username, password }),
@@ -182,8 +183,8 @@ function App() {
   const handleSubmit = (e) => {
     e.preventDefault();
     const url = editingId
-      ? `http://127.0.0.1:8000/api/transactions/${editingId}/`
-      : "http://127.0.0.1:8000/api/transactions/";
+      ? `${API}/api/transactions/${editingId}/`
+      : `${API}/api/transactions/`;
     const method = editingId ? "PATCH" : "POST";
 
     fetch(url, {
@@ -216,7 +217,7 @@ function App() {
 
   // 新デザインの入力画面用：支出を1件登録して一覧を更新する（Promiseを返す）
   const createTransaction = (payload) => {
-    return fetch("http://127.0.0.1:8000/api/transactions/", {
+    return fetch(`${API}/api/transactions/`, {
       method: "POST",
       headers: { "Content-Type": "application/json", ...authHeaders() },
       body: JSON.stringify(payload),
@@ -233,7 +234,7 @@ function App() {
 
   // 削除（トークン付き）
   const handleDelete = (id) => {
-    fetch(`http://127.0.0.1:8000/api/transactions/${id}/`, {
+    fetch(`${API}/api/transactions/${id}/`, {
       method: "DELETE",
       headers: authHeaders(),
     }).then(() => loadTransactions());

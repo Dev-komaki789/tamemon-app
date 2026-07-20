@@ -1,5 +1,6 @@
 // 予算の設定と、使いすぎアラートを表示する部品
 import { useState, useEffect } from "react";
+import { API } from "./config";
 
 // props: token(認証), categories(選択肢＆名前), transactions(変化で再取得)
 function BudgetPanel({ token, categories, transactions }) {
@@ -12,7 +13,7 @@ function BudgetPanel({ token, categories, transactions }) {
 
   // 予算状況を取得
   const loadStatus = () => {
-    fetch(`http://127.0.0.1:8000/api/analytics/budget-status/?month=${month}`, {
+    fetch(`${API}/api/analytics/budget-status/?month=${month}`, {
       headers: { Authorization: "Token " + token },
     })
       .then((res) => res.json())
@@ -34,7 +35,7 @@ function BudgetPanel({ token, categories, transactions }) {
   // 予算を設定（POST）
   const handleSetBudget = (e) => {
     e.preventDefault();
-    fetch("http://127.0.0.1:8000/api/budgets/", {
+    fetch(`${API}/api/budgets/`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

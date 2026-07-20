@@ -12,12 +12,11 @@ db.sqlite3
 node_modules/
 dist/
 
-# ローカル専用（リポジトリに含めない）
-CLAUDE.md
-.claude/
-
 # OS / エディタ
 .DS_Store
+
+# デプロイ用
+staticfiles/
 
 # 設計参照（アプリには不要）
 mockup/

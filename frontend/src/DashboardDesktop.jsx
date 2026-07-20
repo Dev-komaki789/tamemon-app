@@ -2,6 +2,7 @@
 // モックアップ（mockup/PCデザイン/_1）を実データで再現。
 // props: token, transactions, categories, onNavigate
 import { useEffect, useMemo, useState } from "react";
+import { API } from "./config";
 import CategoryIcon from "./CategoryIcon";
 import "./DashboardDesktop.css";
 
@@ -23,12 +24,12 @@ function DashboardDesktop({ token, transactions, categories, onNavigate }) {
   useEffect(() => {
     if (!token) return;
     const headers = { Authorization: "Token " + token };
-    fetch("http://127.0.0.1:8000/api/analytics/summary/", { headers })
+    fetch(`${API}/api/analytics/summary/`, { headers })
       .then((r) => r.json())
       .then(setSummary)
       .catch(() => {});
     const month = new Date().toISOString().slice(0, 7);
-    fetch(`http://127.0.0.1:8000/api/analytics/budget-status/?month=${month}`, {
+    fetch(`${API}/api/analytics/budget-status/?month=${month}`, {
       headers,
     })
       .then((r) => r.json())

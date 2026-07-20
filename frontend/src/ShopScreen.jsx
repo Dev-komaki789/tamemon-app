@@ -6,6 +6,7 @@
 //   onCoinsChange … 購入後に残高を更新するための関数（新しいコイン数を渡す）
 //   onNavigate   … 下部ナビ用
 import { useEffect, useState } from "react";
+import { API } from "./config";
 import BottomNav from "./BottomNav";
 import ConfirmModal from "./ConfirmModal";
 import "./cozy.css";
@@ -30,7 +31,7 @@ function ShopScreen({ token, coins = 0, onCoinsChange, onNavigate }) {
 
   // 商品一覧を取得（購入済みフラグ付き）
   const loadItems = () => {
-    fetch("http://127.0.0.1:8000/api/shop/items/", {
+    fetch(`${API}/api/shop/items/`, {
       headers: { Authorization: "Token " + token },
     })
       .then((res) => res.json())
@@ -53,7 +54,7 @@ function ShopScreen({ token, coins = 0, onCoinsChange, onNavigate }) {
 
   // 実際の購入処理（モーダルで「購入する」を押したとき）
   const doPurchase = (it) => {
-    fetch("http://127.0.0.1:8000/api/shop/purchase/", {
+    fetch(`${API}/api/shop/purchase/`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

@@ -1,5 +1,6 @@
 // 分析結果（前月比・来月予測・月別履歴）を表示する部品
 import { useState, useEffect } from "react";
+import { API } from "./config";
 import {
   BarChart,
   Bar,
@@ -18,10 +19,10 @@ function Analytics({ token, transactions }) {
     if (!token) return;
     const headers = { Authorization: "Token " + token };
     // 2つの分析APIを叩く
-    fetch("http://127.0.0.1:8000/api/analytics/summary/", { headers })
+    fetch(`${API}/api/analytics/summary/`, { headers })
       .then((res) => res.json())
       .then(setSummary);
-    fetch("http://127.0.0.1:8000/api/analytics/forecast/", { headers })
+    fetch(`${API}/api/analytics/forecast/`, { headers })
       .then((res) => res.json())
       .then(setForecast);
   }, [token, transactions]); // 支出が変わるたびに分析も取り直す

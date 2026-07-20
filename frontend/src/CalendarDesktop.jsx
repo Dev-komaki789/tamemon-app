@@ -2,6 +2,7 @@
 // 実データ：月ごと日別支出。左＝大きなカレンダー、右＝選択日明細＋月のまとめ。
 // props: token, transactions, categories, onNavigate
 import { useEffect, useMemo, useState } from "react";
+import { API } from "./config";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react";
 import CategoryIcon from "./CategoryIcon";
 import "./pc.css";
@@ -17,7 +18,7 @@ function CalendarDesktop({ token, transactions, categories }) {
   useEffect(() => {
     if (!token) return;
     const month = `${ym.y}-${String(ym.m).padStart(2, "0")}`;
-    fetch(`http://127.0.0.1:8000/api/analytics/budget-status/?month=${month}`, {
+    fetch(`${API}/api/analytics/budget-status/?month=${month}`, {
       headers: { Authorization: "Token " + token },
     })
       .then((r) => r.json())

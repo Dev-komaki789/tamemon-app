@@ -2,6 +2,7 @@
 // 左＝日付ごとの支出リスト、右＝今月サマリー＋予算。実データ。
 // props: token, transactions, categories, onNavigate
 import { useEffect, useState } from "react";
+import { API } from "./config";
 import MonthNav from "./MonthNav";
 import { currentYm, shiftYm, ymStr } from "./monthUtil";
 import CategoryIcon from "./CategoryIcon";
@@ -27,13 +28,13 @@ function LedgerDesktop({ token, transactions, categories }) {
     if (!token) return;
     const headers = { Authorization: "Token " + token };
     const month = ymStr(ym);
-    fetch(`http://127.0.0.1:8000/api/analytics/summary/?month=${month}`, {
+    fetch(`${API}/api/analytics/summary/?month=${month}`, {
       headers,
     })
       .then((r) => r.json())
       .then(setSummary)
       .catch(() => {});
-    fetch(`http://127.0.0.1:8000/api/analytics/budget-status/?month=${month}`, {
+    fetch(`${API}/api/analytics/budget-status/?month=${month}`, {
       headers,
     })
       .then((r) => r.json())

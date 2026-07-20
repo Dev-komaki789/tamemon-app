@@ -1,6 +1,7 @@
 // PC版「ショップ」。実データ：商品は /api/shop/items/、購入は /api/shop/purchase/。
 // props: token, coins, onCoinsChange, onNavigate
 import { useEffect, useState } from "react";
+import { API } from "./config";
 import ConfirmModal from "./ConfirmModal";
 import "./pc.css";
 
@@ -19,7 +20,7 @@ function ShopDesktop({ token, coins = 0, onCoinsChange }) {
   const [pending, setPending] = useState(null); // 購入確認中の商品
 
   const loadItems = () => {
-    fetch("http://127.0.0.1:8000/api/shop/items/", {
+    fetch(`${API}/api/shop/items/`, {
       headers: { Authorization: "Token " + token },
     })
       .then((res) => res.json())
@@ -41,7 +42,7 @@ function ShopDesktop({ token, coins = 0, onCoinsChange }) {
 
   // 実際の購入処理（モーダルで「購入する」を押したとき）
   const doPurchase = (it) => {
-    fetch("http://127.0.0.1:8000/api/shop/purchase/", {
+    fetch(`${API}/api/shop/purchase/`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

@@ -5,6 +5,7 @@
 // props:
 //   token, transactions, categories, onNavigate
 import { useEffect, useMemo, useState } from "react";
+import { API } from "./config";
 import {
   PieChart,
   Pie,
@@ -35,7 +36,7 @@ function AnalyticsScreen({ token, transactions, categories, onNavigate }) {
   useEffect(() => {
     if (!token) return;
     const month = ymStr(ym);
-    fetch(`http://127.0.0.1:8000/api/analytics/budget-status/?month=${month}`, {
+    fetch(`${API}/api/analytics/budget-status/?month=${month}`, {
       headers: { Authorization: "Token " + token },
     })
       .then((res) => res.json())

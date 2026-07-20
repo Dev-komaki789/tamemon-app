@@ -5,6 +5,7 @@
 //   categories … 現在のカテゴリ一覧
 //   onChanged  … 変更後に一覧を取り直す関数（App の loadCategories）
 import { useState } from "react";
+import { API } from "./config";
 import CategoryIcon from "./CategoryIcon";
 import "./CategoryManager.css";
 
@@ -14,7 +15,7 @@ const SWATCHES = [
   "#c58c8c", "#e59ab0", "#7fb0a0", "#cdb4db", "#b8b0a4",
 ];
 
-const API = "http://127.0.0.1:8000/api/categories/";
+const CAT_API = `${API}/api/categories/`;
 
 function CategoryManager({ token, categories, onChanged }) {
   // 新規追加フォーム
@@ -34,7 +35,7 @@ function CategoryManager({ token, categories, onChanged }) {
   const handleAdd = (e) => {
     e.preventDefault();
     if (!newName.trim()) return;
-    fetch(API, {
+    fetch(CAT_API, {
       method: "POST",
       headers: authJson,
       body: JSON.stringify({ name: newName.trim(), color: newColor }),
@@ -60,7 +61,7 @@ function CategoryManager({ token, categories, onChanged }) {
   // 編集保存（PATCH）
   const handleSave = (id) => {
     if (!editName.trim()) return;
-    fetch(`${API}${id}/`, {
+    fetch(`${CAT_API}${id}/`, {
       method: "PATCH",
       headers: authJson,
       body: JSON.stringify({ name: editName.trim(), color: editColor }),
@@ -84,7 +85,7 @@ function CategoryManager({ token, categories, onChanged }) {
       )
     )
       return;
-    fetch(`${API}${c.id}/`, {
+    fetch(`${CAT_API}${c.id}/`, {
       method: "DELETE",
       headers: { Authorization: "Token " + token },
     })

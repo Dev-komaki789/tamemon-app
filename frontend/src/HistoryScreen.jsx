@@ -6,6 +6,7 @@
 //   categories   … カテゴリ一覧（id→名前・色を引くのに使う）
 //   onNavigate   … 下部ナビで画面を切り替えるための関数
 import { useEffect, useState } from "react";
+import { API } from "./config";
 import BottomNav from "./BottomNav";
 import MonthNav from "./MonthNav";
 import { currentYm, shiftYm, ymStr } from "./monthUtil";
@@ -37,13 +38,13 @@ function HistoryScreen({ token, transactions, categories, onNavigate }) {
     if (!token) return;
     const headers = { Authorization: "Token " + token };
     const month = ymStr(ym);
-    fetch(`http://127.0.0.1:8000/api/analytics/summary/?month=${month}`, {
+    fetch(`${API}/api/analytics/summary/?month=${month}`, {
       headers,
     })
       .then((res) => res.json())
       .then(setSummary)
       .catch(() => {});
-    fetch(`http://127.0.0.1:8000/api/analytics/budget-status/?month=${month}`, {
+    fetch(`${API}/api/analytics/budget-status/?month=${month}`, {
       headers,
     })
       .then((res) => res.json())
