@@ -70,16 +70,16 @@ function AnalyticsDesktop({ token, transactions, categories }) {
 
   const message =
     stats.percent === null
-      ? "今月のあなたの家計のお庭の育ち具合を見てみましょう。"
+      ? "今月の支出を見てみましょう。"
       : stats.percent <= 0
-      ? `今週はとても綺麗に咲いています！ 先月より ${Math.abs(stats.percent)}% 節約できて、お庭に十分な日光が届いています。`
-      : `先月より ${stats.percent}% 増えています。少し剪定して、お庭を整えていきましょう。`;
+      ? `先月より ${Math.abs(stats.percent)}% 節約できています！ この調子でいきましょう。`
+      : `先月より ${stats.percent}% 増えています。少し見直してみましょう。`;
 
   return (
     <div>
       <div className="pcx-head">
-        <h1 className="pcx-title">お庭の分析</h1>
-        <p className="pcx-lead">月ごとの家計のお庭の成長具合を見てみましょう。</p>
+        <h1 className="pcx-title">分析</h1>
+        <p className="pcx-lead">月ごとの支出をふりかえってみましょう。</p>
       </div>
 
       {/* 月切り替え */}
@@ -96,7 +96,7 @@ function AnalyticsDesktop({ token, transactions, categories }) {
           <h2>成長アップデート！</h2>
           <p>「{message}」</p>
           <div className="ad-pills">
-            <span className="ad-pill is-green">+120 お庭XP</span>
+            <span className="ad-pill is-green">+120 XP</span>
             <span className="ad-pill is-pink">節約マスターバッジ</span>
           </div>
         </div>

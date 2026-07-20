@@ -60,7 +60,7 @@ function InputDesktop({ categories, onSubmit, onDone }) {
             preload="auto"
           />
           <div className="id-speech">
-            今日は何にお金を使ったのかな？ 一緒にお庭を育てよう！🥕
+            今日は何にお金を使ったのかな？ いっしょに記録しよう！🥕
           </div>
         </div>
 

@@ -26,6 +26,7 @@ const SITUATIONS = [
 function HomeScreen({ coins = 0, mood = 85, onNavigate }) {
   const go = (key) => onNavigate && onNavigate(key);
   const [current, setCurrent] = useState(SITUATIONS[0]); // 今流している動画
+  const [vloading, setVloading] = useState(true); // 動画の読み込み中フラグ
 
   // 右側の縦アクションボタン
   const actions = [
@@ -37,18 +38,27 @@ function HomeScreen({ coins = 0, mood = 85, onNavigate }) {
   return (
     <div className="cozy">
       <div className="hs-stage">
-        {/* ===== 部屋＝ループ動画（無い間は poster の静止画が出る）===== */}
+        {/* ===== 部屋＝ループ動画。読み込み中はローディング表示で覆う ===== */}
         <video
           key={current.key} /* シチュエーションを変えたら動画を貼り替え・再生し直す */
           className="hs-room"
           src={current.src}
-          poster="/room/room.png"
           autoPlay
           muted
           loop
           playsInline
           preload="auto"
+          onLoadStart={() => setVloading(true)}
+          onPlaying={() => setVloading(false)}
+          onCanPlay={() => setVloading(false)}
+          onError={() => setVloading(false)}
         />
+        {vloading && (
+          <div className="hs-room-loading">
+            <span className="mv-spinner" />
+            <span>読み込み中…</span>
+          </div>
+        )}
 
         {/* ===== 上部：コイン残高（本物）===== */}
         <div className="hs-top">
@@ -57,6 +67,11 @@ function HomeScreen({ coins = 0, mood = 85, onNavigate }) {
             <strong>{coins.toLocaleString()}</strong>
             <small>コイン</small>
           </div>
+        </div>
+
+        {/* コインの下：うさぎのあいさつ */}
+        <div className="hs-greeting">
+          「今日もおつかれさま！ 記録、いっしょにがんばろ🥕」
         </div>
 
         {/* ===== 右：縦アクションボタン ===== */}
@@ -87,9 +102,6 @@ function HomeScreen({ coins = 0, mood = 85, onNavigate }) {
             ))}
           </div>
 
-          <div className="hs-speech">
-            「今日もおつかれさま！ 記録、いっしょにがんばろ🥕」
-          </div>
           <button className="hs-ledger" onClick={() => go("history")}>
             📜 家計簿を見る
           </button>

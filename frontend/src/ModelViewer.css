@@ -1,0 +1,32 @@
+/* 3Dモデルの読み込み中プレースホルダー */
+.mv-poster {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: linear-gradient(160deg, #fff5e8, #f0ede9);
+  color: #8c7f70;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: "Plus Jakarta Sans", "Zen Maru Gothic", system-ui, sans-serif;
+}
+.mv-poster-text {
+  letter-spacing: 0.02em;
+}
+/* くるくる回るスピナー */
+.mv-spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 4px solid rgba(138, 106, 62, 0.2);
+  border-top-color: #8a6a3e;
+  animation: mv-spin 0.8s linear infinite;
+}
+@keyframes mv-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

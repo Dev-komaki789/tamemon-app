@@ -30,9 +30,7 @@ function DesktopShell({ current, onNavigate, children }) {
     <div className="cozy pc-shell">
       {/* ===== 左サイドバー ===== */}
       <aside className="pc-sidebar">
-        <div className="pc-logo">
-          Kakeibo <span>Garden</span>
-        </div>
+        <div className="pc-logo">貯めモン</div>
 
         {/* レベルカード */}
         <div className="pc-level">

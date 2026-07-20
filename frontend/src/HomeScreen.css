@@ -11,7 +11,7 @@
   background: #f3e6c8; /* 画像読み込み前の下地（部屋の壁色に近い） */
 }
 
-/* 部屋の画像（将来 Spline に置き換え）。全面をカバー */
+/* 部屋の動画。全面をカバー */
 .hs-room {
   position: absolute;
   inset: 0;
@@ -20,6 +20,22 @@
   object-fit: cover;
   user-select: none;
   -webkit-user-drag: none;
+  background: #f3e6c8; /* 読み込み前の下地 */
+}
+/* 動画の読み込み中に前面を覆うローディング */
+.hs-room-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 1; /* 動画より前・UIより後ろ */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: linear-gradient(160deg, #fdf1de, #f3e6c8);
+  color: #8c7f70;
+  font-size: 13px;
+  font-weight: 700;
 }
 
 /* すべてのUIは部屋の上に重ねる（画像より前面）*/
@@ -59,6 +75,22 @@
 }
 .hs-pill-icon {
   font-size: 16px;
+}
+
+/* コインの下のあいさつ吹き出し（右のアクションボタンに被らない幅）*/
+.hs-greeting {
+  position: absolute;
+  top: 66px;
+  left: 16px;
+  right: 88px;
+  z-index: 2;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text);
+  box-shadow: 0 10px 22px -12px rgba(74, 62, 53, 0.45);
 }
 
 /* ---- 右：縦アクションボタン ---- */

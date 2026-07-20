@@ -18,6 +18,7 @@ function DashboardDesktop({ token, transactions, categories, onNavigate }) {
   const [summary, setSummary] = useState(null);
   const [budgets, setBudgets] = useState([]);
   const [situation, setSituation] = useState(SITUATIONS[0]); // 再生中の動画
+  const [vloading, setVloading] = useState(true); // 動画の読み込み中フラグ
 
   useEffect(() => {
     if (!token) return;
@@ -77,8 +78,8 @@ function DashboardDesktop({ token, transactions, categories, onNavigate }) {
     <div className="dd">
       {/* ===== 上部：タイトル＋レベルバッジ ===== */}
       <div className="dd-top">
-        <h1 className="dd-title">🌿 家計簿ガーデン</h1>
-        <div className="dd-levelbadge">🌱 レベル12 家計マスター</div>
+        <h1 className="dd-title">🐰 貯めモン</h1>
+        <div className="dd-levelbadge">🪙 コインを貯めよう</div>
       </div>
 
       <div className="dd-grid">
@@ -87,13 +88,22 @@ function DashboardDesktop({ token, transactions, categories, onNavigate }) {
           <video
             key={situation.key}
             src={situation.src}
-            poster="/room/room.png"
             autoPlay
             muted
             loop
             playsInline
             preload="auto"
+            onLoadStart={() => setVloading(true)}
+            onPlaying={() => setVloading(false)}
+            onCanPlay={() => setVloading(false)}
+            onError={() => setVloading(false)}
           />
+          {vloading && (
+            <div className="dd-room-loading">
+              <span className="mv-spinner" />
+              <span>読み込み中…</span>
+            </div>
+          )}
           <button
             className="dd-room-fab is-primary"
             title="ずかん"
