@@ -8,6 +8,9 @@ db.sqlite3
 .env
 *.env
 
+# DBダンプ（パスワードハッシュ等を含むのでコミットしない）
+data.json
+
 # Node / React
 node_modules/
 dist/
