@@ -192,3 +192,56 @@
 .as-trend.is-down {
   color: var(--mint-text);
 }
+
+/* 支出トップ5 */
+.as-top {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.as-top-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.as-top-row:last-child {
+  border-bottom: none;
+}
+.as-top-rank {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  border-radius: 999px;
+  background: var(--line);
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 11px;
+  display: grid;
+  place-items: center;
+}
+.as-top-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  flex: 0 0 9px;
+}
+.as-top-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.as-top-memo {
+  color: var(--muted);
+  font-style: normal;
+  font-size: 12px;
+  margin-left: 6px;
+}
+.as-top-amt {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}

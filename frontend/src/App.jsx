@@ -15,6 +15,7 @@ import SettingsScreen from "./SettingsScreen"; // ← 追加：設定画面
 import NotificationsScreen from "./NotificationsScreen"; // ← 追加：通知画面
 import CharacterViewer from "./CharacterViewer"; // ← 追加：3Dビューア（ずかん）
 import CategoryManager from "./CategoryManager"; // ← 追加：カテゴリ編集UI
+import BudgetManager from "./BudgetManager"; // ← 追加：予算設定UI
 import DesktopShell from "./DesktopShell"; // ← 追加：PC版の共通枠（サイドバー）
 import DashboardDesktop from "./DashboardDesktop"; // ← 追加：PC版ダッシュボード
 import InputDesktop from "./InputDesktop"; // ← 追加：PC版 入力
@@ -323,6 +324,20 @@ function App() {
             />
           </div>
         );
+      } else if (screen === "budgets") {
+        // 予算の設定
+        dcontent = (
+          <div>
+            <div className="pcx-head">
+              <h1 className="pcx-title">予算の設定</h1>
+            </div>
+            <BudgetManager
+              token={token}
+              categories={categories}
+              transactions={transactions}
+            />
+          </div>
+        );
       } else if (screen === "history") {
         dcontent = (
           <LedgerDesktop
@@ -361,7 +376,7 @@ function App() {
         );
       }
       return (
-        <DesktopShell current={screen} onNavigate={go}>
+        <DesktopShell current={screen} onNavigate={go} onLogout={handleLogout}>
           {dcontent}
         </DesktopShell>
       );
@@ -431,6 +446,25 @@ function App() {
               token={token}
               categories={categories}
               onChanged={loadCategories}
+            />
+            <BottomNav current="settings" onNavigate={go} />
+          </div>
+        </div>
+      );
+    } else if (screen === "budgets") {
+      // 予算の設定
+      content = (
+        <div className="cozy">
+          <div className="cozy-screen">
+            <header className="cozy-header">
+              <span className="cozy-header-icon"> </span>
+              <h1 className="cozy-title">予算の設定</h1>
+              <span className="cozy-header-icon"> </span>
+            </header>
+            <BudgetManager
+              token={token}
+              categories={categories}
+              transactions={transactions}
             />
             <BottomNav current="settings" onNavigate={go} />
           </div>

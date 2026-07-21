@@ -404,12 +404,34 @@
   background: var(--coral-bg);
   color: var(--coral-text);
 }
-.ad-trend {
+/* メイン：大きい円グラフ(左) ＋ サマリー(右) */
+.ad-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
   margin-bottom: 20px;
 }
-.ad-bottom {
+.ad-donut-card {
+  min-width: 0;
+}
+/* ドーナツ本体(左)と凡例(右)を横並び */
+.ad-donut-wrap {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+/* 右サイドのサマリーは縦積み */
+.ad-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+/* 下段：小さめの推移 ＋ 予算の健康度 */
+.ad-lower {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 20px;
   align-items: start;
 }
@@ -426,11 +448,11 @@
   pointer-events: none;
 }
 .ad-donut-center span {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 .ad-donut-center strong {
-  font-size: 15px;
+  font-size: 20px;
   font-weight: 800;
 }
 .ad-legend {
@@ -455,6 +477,17 @@
 .ad-legend-pct {
   font-weight: 700;
   color: var(--muted);
+}
+/* 大きい円グラフ用の凡例（金額つき・少し大きめ） */
+.ad-legend-lg .ad-legend-row {
+  font-size: 14px;
+  padding: 5px 0;
+}
+.ad-legend-amt {
+  font-weight: 700;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  margin-right: 8px;
 }
 .ad-health {
   margin-bottom: 14px;
@@ -533,6 +566,82 @@
 .ad-tile-label {
   font-size: 12px;
   color: var(--muted);
+}
+
+/* カテゴリ別の月推移（積み上げ棒）＋ 支出トップ5 */
+.ad-stack {
+  margin: 20px 0;
+}
+.ad-budget {
+  margin-top: 20px;
+}
+.ad-note {
+  margin: -4px 0 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.ad-legend-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 8px;
+}
+.ad-legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text);
+}
+.ad-top {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ad-top-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.ad-top-row:last-child {
+  border-bottom: none;
+}
+.ad-top-rank {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  border-radius: 999px;
+  background: var(--line);
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+}
+.ad-top-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ad-top-memo {
+  color: var(--muted);
+  font-style: normal;
+  font-size: 12px;
+  margin-left: 6px;
+}
+.ad-top-date {
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.ad-top-amt {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
 }
 
 /* =========================== カレンダー =========================== */
@@ -1090,7 +1199,9 @@
   .kd-grid {
     grid-template-columns: 1fr;
   }
-  .ad-bottom {
+  .ad-main,
+  .ad-lower,
+  .ad-donut-wrap {
     grid-template-columns: 1fr;
   }
   .id-room,

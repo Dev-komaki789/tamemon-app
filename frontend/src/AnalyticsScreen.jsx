@@ -123,7 +123,24 @@ function AnalyticsScreen({ token, transactions, categories, onNavigate }) {
       if (a > 0) trend = Math.round(((b - a) / a) * 100);
     }
 
-    return { total, percent, diff, donut, compare, compareMax, history, trend };
+    // 今月の支出トップ5（金額の多い順）
+    const top5 = transactions
+      .filter((t) => toYM(t.date) === tm)
+      .sort((a, b) => b.amount - a.amount)
+      .slice(0, 5)
+      .map((t) => {
+        const c = catInfo(t.category);
+        return {
+          id: t.id,
+          name: c.name || "不明",
+          color: c.color || "#8a6a3e",
+          amount: t.amount,
+          date: t.date,
+          memo: t.memo,
+        };
+      });
+
+    return { total, percent, diff, donut, compare, compareMax, history, trend, top5 };
   }, [transactions, categories, ym]);
 
   // マスコットのひとこと（先月比で出し分け）
@@ -267,6 +284,26 @@ function AnalyticsScreen({ token, transactions, categories, onNavigate }) {
                 </div>
               </div>
             ))}
+          </section>
+        )}
+
+        {/* ===== 支出トップ5 ===== */}
+        {stats.top5.length > 0 && (
+          <section className="as-card">
+            <h2 className="as-card-title">支出トップ5</h2>
+            <ol className="as-top">
+              {stats.top5.map((t, i) => (
+                <li key={t.id} className="as-top-row">
+                  <span className="as-top-rank">{i + 1}</span>
+                  <span className="as-top-dot" style={{ background: t.color }} />
+                  <span className="as-top-name">
+                    {t.name}
+                    {t.memo ? <em className="as-top-memo">{t.memo}</em> : null}
+                  </span>
+                  <span className="as-top-amt">¥{t.amount.toLocaleString()}</span>
+                </li>
+              ))}
+            </ol>
           </section>
         )}
 

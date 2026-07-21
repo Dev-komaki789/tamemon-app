@@ -5,9 +5,7 @@ import "./pc.css";
 function SettingsDesktop({ username = "ユーザー", onLogout, onNavigate }) {
   const rows = [
     { icon: "🏷️", label: "カテゴリの管理", hint: "", screen: "categories" },
-    { icon: "🔔", label: "通知", hint: "オン" },
-    { icon: "🎨", label: "テーマ", hint: "パステル" },
-    { icon: "💴", label: "予算の設定", hint: "" },
+    { icon: "💴", label: "予算の設定", hint: "", screen: "budgets" },
     { icon: "❓", label: "ヘルプ・お問い合わせ", hint: "" },
   ];
 

@@ -9,9 +9,7 @@ function SettingsScreen({ username = "ユーザー", onLogout, onNavigate }) {
   // 設定項目（screen を持つ行はその画面へ遷移、それ以外は準備中）
   const rows = [
     { icon: "🏷️", label: "カテゴリの管理", hint: "", screen: "categories" },
-    { icon: "🔔", label: "通知", hint: "オン" },
-    { icon: "🎨", label: "テーマ", hint: "パステル" },
-    { icon: "💴", label: "予算の設定", hint: "" },
+    { icon: "💴", label: "予算の設定", hint: "", screen: "budgets" },
     { icon: "❓", label: "ヘルプ・お問い合わせ", hint: "" },
   ];
 

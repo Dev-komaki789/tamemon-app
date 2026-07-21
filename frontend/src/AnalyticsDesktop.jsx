@@ -12,6 +12,7 @@ import {
   Bar,
   XAxis,
   Tooltip,
+  LabelList,
 } from "recharts";
 import MonthNav from "./MonthNav";
 import { currentYm, shiftYm, ymStr, prevYmStr } from "./monthUtil";
@@ -62,11 +63,68 @@ function AnalyticsDesktop({ token, transactions, categories }) {
         };
       })
       .sort((a, b) => b.value - a.value);
-    const history = Object.keys(byMonth)
-      .sort()
-      .slice(-7)
-      .map((mm) => ({ month: mm.slice(5) + "月", total: byMonth[mm] }));
-    return { total, percent, donut, history };
+    // 今月の支出トップ5（金額の多い順）
+    const top5 = transactions
+      .filter((t) => toYM(t.date) === tm)
+      .sort((a, b) => b.amount - a.amount)
+      .slice(0, 5)
+      .map((t) => {
+        const c = catInfo(t.category);
+        return {
+          id: t.id,
+          name: c.name || "不明",
+          color: c.color || "#8a6a3e",
+          amount: t.amount,
+          date: t.date,
+          memo: t.memo,
+        };
+      });
+
+    // 曜日別の支出（今月）: 0=日 … 6=土
+    const WD = ["日", "月", "火", "水", "木", "金", "土"];
+    const wdSum = [0, 0, 0, 0, 0, 0, 0];
+    for (const t of transactions) {
+      // 変動費のみ（家賃などの固定費 is_fixed は除いて、使い方の傾向を見る）
+      if (toYM(t.date) === tm && !t.is_fixed)
+        wdSum[new Date(t.date).getDay()] += t.amount;
+    }
+    const weekday = WD.map((w, i) => ({ day: w, total: wdSum[i] }));
+
+    // カテゴリ別の月推移（直近6ヶ月 × 全カテゴリを積み上げ）
+    const monthsList = Object.keys(byMonth).sort().slice(-6);
+    const catTotal = {};
+    for (const t of transactions) catTotal[t.category] = (catTotal[t.category] || 0) + t.amount;
+    // 金額の多い順に全カテゴリを対象化（key は衝突しない文字列にする）
+    const trendCats = Object.entries(catTotal)
+      .sort((a, b) => b[1] - a[1])
+      .map(([id], i) => {
+        const c = catInfo(Number(id));
+        return {
+          id: Number(id),
+          key: "c" + id,
+          name: c.name || "不明",
+          color: c.color || PALETTE[i % PALETTE.length],
+        };
+      });
+    const idxByMonth = {};
+    const catTrendData = monthsList.map((mm, i) => {
+      idxByMonth[mm] = i;
+      const row = { month: mm.slice(5) + "月" };
+      for (const tc of trendCats) row[tc.key] = 0;
+      return row;
+    });
+    for (const t of transactions) {
+      const mm = toYM(t.date);
+      if (!(mm in idxByMonth)) continue;
+      const tc = trendCats.find((x) => x.id === t.category);
+      if (tc) catTrendData[idxByMonth[mm]][tc.key] += t.amount;
+    }
+    // ホバーしなくても見えるよう、各月の合計を行に持たせる（棒の上にラベル表示）
+    for (const row of catTrendData) {
+      row.total = trendCats.reduce((s, tc) => s + (row[tc.key] || 0), 0);
+    }
+
+    return { total, percent, donut, top5, weekday, trendCats, catTrendData };
   }, [transactions, categories, ym]);
 
   const message =
@@ -90,59 +148,23 @@ function AnalyticsDesktop({ token, transactions, categories }) {
         onNext={() => setYm(shiftYm(ym, 1))}
       />
 
-      {/* 成長アップデート */}
-      <section className="ad-update pcx-card">
-        <div className="ad-update-av">🌱</div>
-        <div className="ad-update-body">
-          <h2>成長アップデート！</h2>
-          <p>「{message}」</p>
-          <div className="ad-pills">
-            <span className="ad-pill is-green">+120 XP</span>
-            <span className="ad-pill is-pink">節約マスターバッジ</span>
-          </div>
-        </div>
-      </section>
-
-      {/* 支出の推移 */}
-      <section className="pcx-card ad-trend">
-        <div className="pcx-card-head">
-          <h2>支出の推移</h2>
-        </div>
-        {stats.history.length === 0 ? (
-          <p className="pcx-muted">データがまだありません</p>
-        ) : (
-          <ResponsiveContainer width="100%" height={220}>
-            <BarChart data={stats.history}>
-              <XAxis
-                dataKey="month"
-                axisLine={false}
-                tickLine={false}
-                tick={{ fontSize: 12, fill: "#8c7f70" }}
-              />
-              <Tooltip formatter={(v) => `¥${Number(v).toLocaleString()}`} />
-              <Bar dataKey="total" fill="#8a6a3e" radius={[8, 8, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
-        )}
-      </section>
-
-      {/* 下段3カード */}
-      <div className="ad-bottom">
-        {/* カテゴリ別内訳 */}
-        <section className="pcx-card">
+      {/* メイン：円グラフを主役に大きく＋右にサマリー */}
+      <div className="ad-main">
+        {/* 大きいカテゴリ別ドーナツ */}
+        <section className="pcx-card ad-donut-card">
           <h2 className="pcx-card-title">カテゴリ別内訳</h2>
           {stats.donut.length === 0 ? (
             <p className="pcx-muted">今月の支出はまだありません</p>
           ) : (
-            <>
-              <div className="ad-donut">
-                <ResponsiveContainer width="100%" height={180}>
+            <div className="ad-donut-wrap">
+              <div className="ad-donut ad-donut-lg">
+                <ResponsiveContainer width="100%" height={340}>
                   <PieChart>
                     <Pie
                       data={stats.donut}
                       dataKey="value"
-                      innerRadius={52}
-                      outerRadius={78}
+                      innerRadius={86}
+                      outerRadius={132}
                       paddingAngle={2}
                       stroke="none"
                     >
@@ -158,71 +180,168 @@ function AnalyticsDesktop({ token, transactions, categories }) {
                   <strong>¥{stats.total.toLocaleString()}</strong>
                 </div>
               </div>
-              <div className="ad-legend">
-                {stats.donut.slice(0, 4).map((d, i) => (
+              {/* 凡例：全カテゴリを金額つきで（大きい円の相棒） */}
+              <div className="ad-legend ad-legend-lg">
+                {stats.donut.map((d, i) => (
                   <div key={i} className="ad-legend-row">
                     <span className="ad-dot" style={{ background: d.color }} />
                     <span className="ad-legend-name">{d.name}</span>
+                    <span className="ad-legend-amt">¥{d.value.toLocaleString()}</span>
                     <span className="ad-legend-pct">{d.percent}%</span>
                   </div>
                 ))}
               </div>
-            </>
+            </div>
           )}
         </section>
 
-        {/* 予算の健康度 */}
-        <section className="pcx-card">
-          <h2 className="pcx-card-title">予算の健康度</h2>
-          {budgets.length === 0 ? (
-            <p className="pcx-muted">予算はまだ設定されていません</p>
-          ) : (
-            budgets.map((b) => {
-              const c = catInfo(b.category);
-              const pct = b.budget > 0 ? Math.min((b.spent / b.budget) * 100, 100) : 0;
-              return (
-                <div key={b.category} className="ad-health">
-                  <div className="ad-health-row">
-                    <span>{c.name || "カテゴリ"}</span>
-                    <span>
-                      ¥{b.spent.toLocaleString()} / ¥{b.budget.toLocaleString()}
-                    </span>
-                  </div>
-                  <div className="ad-health-bar">
-                    <div
-                      className={"ad-health-fill" + (b.over ? " is-over" : "")}
-                      style={{ width: pct + "%" }}
-                    />
-                  </div>
-                </div>
-              );
-            })
-          )}
-        </section>
-
-        {/* セーフティネット＋タイル */}
-        <section className="ad-tiles">
+        {/* 右サイド：ふりかえり＋先月比＋セーフティネット */}
+        <aside className="ad-side">
+          <div className="ad-update pcx-card">
+            <div className="ad-update-av">🌱</div>
+            <div className="ad-update-body">
+              <h2>今月のふりかえり</h2>
+              <p>「{message}」</p>
+            </div>
+          </div>
+          <div className="ad-tile is-pink">
+            <span className="ad-tile-big">
+              {stats.percent === null
+                ? "—"
+                : (stats.percent > 0 ? "+" : "") + stats.percent + "%"}
+            </span>
+            <span className="ad-tile-label">先月比</span>
+          </div>
           <div className="ad-safety">
             <span className="ad-safety-label">セーフティネット</span>
             <strong className="ad-safety-value">¥1,200,000</strong>
             <span className="ad-safety-sub">6ヶ月分の蓄え</span>
           </div>
-          <div className="ad-tilerow">
-            <div className="ad-tile is-pink">
-              <span className="ad-tile-big">
-                {stats.percent === null
-                  ? "—"
-                  : (stats.percent > 0 ? "+" : "") + stats.percent + "%"}
-              </span>
-              <span className="ad-tile-label">先月比</span>
+        </aside>
+      </div>
+
+      {/* カテゴリ別の月推移（全カテゴリ積み上げ・各月の合計をラベル表示） */}
+      <section className="pcx-card ad-stack">
+        <h2 className="pcx-card-title">カテゴリ別の月推移</h2>
+        {stats.catTrendData.length === 0 ? (
+          <p className="pcx-muted">データがまだありません</p>
+        ) : (
+          <>
+            <ResponsiveContainer width="100%" height={300}>
+              <BarChart data={stats.catTrendData} margin={{ top: 34 }}>
+                <XAxis
+                  dataKey="month"
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fontSize: 12, fill: "#8c7f70" }}
+                />
+                <Tooltip formatter={(v) => `¥${Number(v).toLocaleString()}`} />
+                {/* 金額が少ない順に下→多い順に上へ積む。合計ラベルは一番上＝
+                    毎月必ず値がある最大カテゴリの棒に付け、どの月でも必ず表示させる */}
+                {[...stats.trendCats].reverse().map((tc, i, arr) => (
+                  <Bar
+                    key={tc.key}
+                    dataKey={tc.key}
+                    name={tc.name}
+                    stackId="a"
+                    fill={tc.color}
+                  >
+                    {i === arr.length - 1 && (
+                      <LabelList
+                        dataKey="total"
+                        position="top"
+                        formatter={(v) => `¥${Number(v).toLocaleString()}`}
+                        style={{ fontSize: 14, fontWeight: 800, fill: "#4a3e35" }}
+                      />
+                    )}
+                  </Bar>
+                ))}
+              </BarChart>
+            </ResponsiveContainer>
+            <div className="ad-legend-inline">
+              {stats.trendCats.map((tc) => (
+                <span key={tc.key} className="ad-legend-chip">
+                  <span className="ad-dot" style={{ background: tc.color }} />
+                  {tc.name}
+                </span>
+              ))}
             </div>
-            <div className="ad-tile is-orange">
-              <span className="ad-tile-big">🌸</span>
-              <span className="ad-tile-label">レベル12</span>
-            </div>
-          </div>
+          </>
+        )}
+      </section>
+
+      {/* 支出トップ5 ＋ 曜日別の支出 */}
+      <div className="ad-lower">
+        <section className="pcx-card">
+          <h2 className="pcx-card-title">支出トップ5</h2>
+          {stats.top5.length === 0 ? (
+            <p className="pcx-muted">今月の支出はまだありません</p>
+          ) : (
+            <ol className="ad-top">
+              {stats.top5.map((t, i) => (
+                <li key={t.id} className="ad-top-row">
+                  <span className="ad-top-rank">{i + 1}</span>
+                  <span className="ad-dot" style={{ background: t.color }} />
+                  <span className="ad-top-name">
+                    {t.name}
+                    {t.memo ? <em className="ad-top-memo">{t.memo}</em> : null}
+                  </span>
+                  <span className="ad-top-date">
+                    {t.date.slice(5).replace("-", "/")}
+                  </span>
+                  <span className="ad-top-amt">¥{t.amount.toLocaleString()}</span>
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
+
+        <section className="pcx-card">
+          <h2 className="pcx-card-title">曜日別の支出</h2>
+          <p className="ad-note">※ 家賃などの固定費を除いた変動費のみ</p>
+          <ResponsiveContainer width="100%" height={200}>
+            <BarChart data={stats.weekday}>
+              <XAxis
+                dataKey="day"
+                axisLine={false}
+                tickLine={false}
+                tick={{ fontSize: 12, fill: "#8c7f70" }}
+              />
+              <Tooltip formatter={(v) => `¥${Number(v).toLocaleString()}`} />
+              <Bar dataKey="total" fill="#c58c8c" radius={[8, 8, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
         </section>
       </div>
+
+      {/* 予算の健康度（全幅） */}
+      <section className="pcx-card ad-budget">
+        <h2 className="pcx-card-title">予算の健康度</h2>
+        {budgets.length === 0 ? (
+          <p className="pcx-muted">予算はまだ設定されていません</p>
+        ) : (
+          budgets.map((b) => {
+            const c = catInfo(b.category);
+            const pct = b.budget > 0 ? Math.min((b.spent / b.budget) * 100, 100) : 0;
+            return (
+              <div key={b.category} className="ad-health">
+                <div className="ad-health-row">
+                  <span>{c.name || "カテゴリ"}</span>
+                  <span>
+                    ¥{b.spent.toLocaleString()} / ¥{b.budget.toLocaleString()}
+                  </span>
+                </div>
+                <div className="ad-health-bar">
+                  <div
+                    className={"ad-health-fill" + (b.over ? " is-over" : "")}
+                    style={{ width: pct + "%" }}
+                  />
+                </div>
+              </div>
+            );
+          })
+        )}
+      </section>
     </div>
   );
 }

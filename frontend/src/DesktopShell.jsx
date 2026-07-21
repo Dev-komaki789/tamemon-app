@@ -7,7 +7,9 @@ import {
   ChartPieSlice,
   Storefront,
   Cube,
-  GearSix,
+  Wallet,
+  Tag,
+  SignOut,
   Plus,
 } from "@phosphor-icons/react";
 import "./cozy.css";
@@ -21,9 +23,11 @@ const NAV = [
   { key: "analytics", Icon: ChartPieSlice, label: "分析" },
   { key: "shop", Icon: Storefront, label: "ショップ" },
   { key: "character", Icon: Cube, label: "ずかん" },
+  { key: "budgets", Icon: Wallet, label: "予算" },
+  { key: "categories", Icon: Tag, label: "カテゴリ" },
 ];
 
-function DesktopShell({ current, onNavigate, children }) {
+function DesktopShell({ current, onNavigate, onLogout, children }) {
   const go = (key) => onNavigate && onNavigate(key);
 
   return (
@@ -61,25 +65,17 @@ function DesktopShell({ current, onNavigate, children }) {
           })}
         </nav>
 
-        {/* 下部：支出を記録＋設定 */}
+        {/* 下部：支出を記録＋ログアウト */}
         <div className="pc-side-bottom">
           <button className="pc-cta" onClick={() => go("entry")}>
             <Plus size={18} weight="bold" />
             <span>支出を記録</span>
           </button>
-          <button
-            className={
-              "pc-nav-item" + (current === "settings" ? " is-active" : "")
-            }
-            onClick={() => go("settings")}
-          >
+          <button className="pc-nav-item" onClick={() => onLogout && onLogout()}>
             <span className="pc-nav-emoji">
-              <GearSix
-                size={20}
-                weight={current === "settings" ? "fill" : "regular"}
-              />
+              <SignOut size={20} />
             </span>
-            設定
+            ログアウト
           </button>
         </div>
       </aside>
