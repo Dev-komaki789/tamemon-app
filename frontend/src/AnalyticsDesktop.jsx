@@ -149,15 +149,15 @@ function AnalyticsDesktop({ token, transactions, categories }) {
       />
 
       {/* メイン：円グラフを主役に大きく＋右にサマリー */}
-      <div className="ad-main">
+      <div className="an-main">
         {/* 大きいカテゴリ別ドーナツ */}
-        <section className="pcx-card ad-donut-card">
+        <section className="pcx-card an-donut-card">
           <h2 className="pcx-card-title">カテゴリ別内訳</h2>
           {stats.donut.length === 0 ? (
             <p className="pcx-muted">今月の支出はまだありません</p>
           ) : (
-            <div className="ad-donut-wrap">
-              <div className="ad-donut ad-donut-lg">
+            <div className="an-donut-wrap">
+              <div className="an-donut an-donut-lg">
                 <ResponsiveContainer width="100%" height={340}>
                   <PieChart>
                     <Pie
@@ -175,19 +175,19 @@ function AnalyticsDesktop({ token, transactions, categories }) {
                     <Tooltip formatter={(v) => `¥${Number(v).toLocaleString()}`} />
                   </PieChart>
                 </ResponsiveContainer>
-                <div className="ad-donut-center">
+                <div className="an-donut-center">
                   <span>合計</span>
                   <strong>¥{stats.total.toLocaleString()}</strong>
                 </div>
               </div>
               {/* 凡例：全カテゴリを金額つきで（大きい円の相棒） */}
-              <div className="ad-legend ad-legend-lg">
+              <div className="an-legend an-legend-lg">
                 {stats.donut.map((d, i) => (
-                  <div key={i} className="ad-legend-row">
-                    <span className="ad-dot" style={{ background: d.color }} />
-                    <span className="ad-legend-name">{d.name}</span>
-                    <span className="ad-legend-amt">¥{d.value.toLocaleString()}</span>
-                    <span className="ad-legend-pct">{d.percent}%</span>
+                  <div key={i} className="an-legend-row">
+                    <span className="an-dot" style={{ background: d.color }} />
+                    <span className="an-legend-name">{d.name}</span>
+                    <span className="an-legend-amt">¥{d.value.toLocaleString()}</span>
+                    <span className="an-legend-pct">{d.percent}%</span>
                   </div>
                 ))}
               </div>
@@ -196,32 +196,32 @@ function AnalyticsDesktop({ token, transactions, categories }) {
         </section>
 
         {/* 右サイド：ふりかえり＋先月比＋セーフティネット */}
-        <aside className="ad-side">
-          <div className="ad-update pcx-card">
-            <div className="ad-update-av">🌱</div>
-            <div className="ad-update-body">
+        <aside className="an-side">
+          <div className="an-update pcx-card">
+            <div className="an-update-av">🌱</div>
+            <div className="an-update-body">
               <h2>今月のふりかえり</h2>
               <p>「{message}」</p>
             </div>
           </div>
-          <div className="ad-tile is-pink">
-            <span className="ad-tile-big">
+          <div className="an-tile is-pink">
+            <span className="an-tile-big">
               {stats.percent === null
                 ? "—"
                 : (stats.percent > 0 ? "+" : "") + stats.percent + "%"}
             </span>
-            <span className="ad-tile-label">先月比</span>
+            <span className="an-tile-label">先月比</span>
           </div>
-          <div className="ad-safety">
-            <span className="ad-safety-label">セーフティネット</span>
-            <strong className="ad-safety-value">¥1,200,000</strong>
-            <span className="ad-safety-sub">6ヶ月分の蓄え</span>
+          <div className="an-safety">
+            <span className="an-safety-label">セーフティネット</span>
+            <strong className="an-safety-value">¥1,200,000</strong>
+            <span className="an-safety-sub">6ヶ月分の蓄え</span>
           </div>
         </aside>
       </div>
 
       {/* カテゴリ別の月推移（全カテゴリ積み上げ・各月の合計をラベル表示） */}
-      <section className="pcx-card ad-stack">
+      <section className="pcx-card an-stack">
         <h2 className="pcx-card-title">カテゴリ別の月推移</h2>
         {stats.catTrendData.length === 0 ? (
           <p className="pcx-muted">データがまだありません</p>
@@ -258,10 +258,10 @@ function AnalyticsDesktop({ token, transactions, categories }) {
                 ))}
               </BarChart>
             </ResponsiveContainer>
-            <div className="ad-legend-inline">
+            <div className="an-legend-inline">
               {stats.trendCats.map((tc) => (
-                <span key={tc.key} className="ad-legend-chip">
-                  <span className="ad-dot" style={{ background: tc.color }} />
+                <span key={tc.key} className="an-legend-chip">
+                  <span className="an-dot" style={{ background: tc.color }} />
                   {tc.name}
                 </span>
               ))}
@@ -271,25 +271,25 @@ function AnalyticsDesktop({ token, transactions, categories }) {
       </section>
 
       {/* 支出トップ5 ＋ 曜日別の支出 */}
-      <div className="ad-lower">
+      <div className="an-lower">
         <section className="pcx-card">
           <h2 className="pcx-card-title">支出トップ5</h2>
           {stats.top5.length === 0 ? (
             <p className="pcx-muted">今月の支出はまだありません</p>
           ) : (
-            <ol className="ad-top">
+            <ol className="an-top">
               {stats.top5.map((t, i) => (
-                <li key={t.id} className="ad-top-row">
-                  <span className="ad-top-rank">{i + 1}</span>
-                  <span className="ad-dot" style={{ background: t.color }} />
-                  <span className="ad-top-name">
+                <li key={t.id} className="an-top-row">
+                  <span className="an-top-rank">{i + 1}</span>
+                  <span className="an-dot" style={{ background: t.color }} />
+                  <span className="an-top-name">
                     {t.name}
-                    {t.memo ? <em className="ad-top-memo">{t.memo}</em> : null}
+                    {t.memo ? <em className="an-top-memo">{t.memo}</em> : null}
                   </span>
-                  <span className="ad-top-date">
+                  <span className="an-top-date">
                     {t.date.slice(5).replace("-", "/")}
                   </span>
-                  <span className="ad-top-amt">¥{t.amount.toLocaleString()}</span>
+                  <span className="an-top-amt">¥{t.amount.toLocaleString()}</span>
                 </li>
               ))}
             </ol>
@@ -298,7 +298,7 @@ function AnalyticsDesktop({ token, transactions, categories }) {
 
         <section className="pcx-card">
           <h2 className="pcx-card-title">曜日別の支出</h2>
-          <p className="ad-note">※ 家賃などの固定費を除いた変動費のみ</p>
+          <p className="an-note">※ 家賃などの固定費を除いた変動費のみ</p>
           <ResponsiveContainer width="100%" height={200}>
             <BarChart data={stats.weekday}>
               <XAxis
@@ -315,7 +315,7 @@ function AnalyticsDesktop({ token, transactions, categories }) {
       </div>
 
       {/* 予算の健康度（全幅） */}
-      <section className="pcx-card ad-budget">
+      <section className="pcx-card an-budget">
         <h2 className="pcx-card-title">予算の健康度</h2>
         {budgets.length === 0 ? (
           <p className="pcx-muted">予算はまだ設定されていません</p>
@@ -324,16 +324,16 @@ function AnalyticsDesktop({ token, transactions, categories }) {
             const c = catInfo(b.category);
             const pct = b.budget > 0 ? Math.min((b.spent / b.budget) * 100, 100) : 0;
             return (
-              <div key={b.category} className="ad-health">
-                <div className="ad-health-row">
+              <div key={b.category} className="an-health">
+                <div className="an-health-row">
                   <span>{c.name || "カテゴリ"}</span>
                   <span>
                     ¥{b.spent.toLocaleString()} / ¥{b.budget.toLocaleString()}
                   </span>
                 </div>
-                <div className="ad-health-bar">
+                <div className="an-health-bar">
                   <div
-                    className={"ad-health-fill" + (b.over ? " is-over" : "")}
+                    className={"an-health-fill" + (b.over ? " is-over" : "")}
                     style={{ width: pct + "%" }}
                   />
                 </div>

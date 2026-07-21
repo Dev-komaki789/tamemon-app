@@ -359,13 +359,13 @@
 }
 
 /* =========================== 分析 =========================== */
-.ad-update {
+.an-update {
   display: flex;
   gap: 20px;
   align-items: center;
   margin-bottom: 20px;
 }
-.ad-update-av {
+.an-update-av {
   width: 90px;
   height: 90px;
   flex: 0 0 90px;
@@ -375,70 +375,70 @@
   place-items: center;
   font-size: 44px;
 }
-.ad-update-body h2 {
+.an-update-body h2 {
   margin: 0 0 6px;
   font-size: 18px;
   font-weight: 800;
 }
-.ad-update-body p {
+.an-update-body p {
   margin: 0 0 12px;
   font-size: 14px;
   line-height: 1.7;
   color: var(--text);
 }
-.ad-pills {
+.an-pills {
   display: flex;
   gap: 8px;
 }
-.ad-pill {
+.an-pill {
   font-size: 12px;
   font-weight: 700;
   padding: 5px 12px;
   border-radius: 999px;
 }
-.ad-pill.is-green {
+.an-pill.is-green {
   background: var(--mint-bg);
   color: var(--mint-text);
 }
-.ad-pill.is-pink {
+.an-pill.is-pink {
   background: var(--coral-bg);
   color: var(--coral-text);
 }
 /* メイン：大きい円グラフ(左) ＋ サマリー(右) */
-.ad-main {
+.an-main {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   gap: 20px;
   align-items: start;
   margin-bottom: 20px;
 }
-.ad-donut-card {
+.an-donut-card {
   min-width: 0;
 }
 /* ドーナツ本体(左)と凡例(右)を横並び */
-.ad-donut-wrap {
+.an-donut-wrap {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: 16px;
   align-items: center;
 }
 /* 右サイドのサマリーは縦積み */
-.ad-side {
+.an-side {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 /* 下段：小さめの推移 ＋ 予算の健康度 */
-.ad-lower {
+.an-lower {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
   align-items: start;
 }
-.ad-donut {
+.an-donut {
   position: relative;
 }
-.ad-donut-center {
+.an-donut-center {
   position: absolute;
   inset: 0;
   display: flex;
@@ -447,78 +447,78 @@
   justify-content: center;
   pointer-events: none;
 }
-.ad-donut-center span {
+.an-donut-center span {
   font-size: 12px;
   color: var(--muted);
 }
-.ad-donut-center strong {
+.an-donut-center strong {
   font-size: 20px;
   font-weight: 800;
 }
-.ad-legend {
+.an-legend {
   margin-top: 10px;
 }
-.ad-legend-row {
+.an-legend-row {
   display: flex;
   align-items: center;
   gap: 8px;
   font-size: 13px;
   padding: 3px 0;
 }
-.ad-dot {
+.an-dot {
   width: 10px;
   height: 10px;
   border-radius: 999px;
   flex: 0 0 10px;
 }
-.ad-legend-name {
+.an-legend-name {
   flex: 1;
 }
-.ad-legend-pct {
+.an-legend-pct {
   font-weight: 700;
   color: var(--muted);
 }
 /* 大きい円グラフ用の凡例（金額つき・少し大きめ） */
-.ad-legend-lg .ad-legend-row {
+.an-legend-lg .an-legend-row {
   font-size: 14px;
   padding: 5px 0;
 }
-.ad-legend-amt {
+.an-legend-amt {
   font-weight: 700;
   color: var(--text);
   font-variant-numeric: tabular-nums;
   margin-right: 8px;
 }
-.ad-health {
+.an-health {
   margin-bottom: 14px;
 }
-.ad-health-row {
+.an-health-row {
   display: flex;
   justify-content: space-between;
   font-size: 13px;
   color: var(--muted);
   margin-bottom: 5px;
 }
-.ad-health-bar {
+.an-health-bar {
   height: 10px;
   border-radius: 999px;
   background: var(--line);
   overflow: hidden;
 }
-.ad-health-fill {
+.an-health-fill {
   height: 100%;
   border-radius: 999px;
   background: linear-gradient(90deg, #4d7a5a, #3e674e);
 }
-.ad-health-fill.is-over {
+.an-health-fill.is-over {
   background: var(--coral-text);
 }
-.ad-tiles {
+.an-tiles {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
-.ad-safety {
+.an-safety {
   background: var(--mint-bg);
   border-radius: 20px;
   padding: 20px;
@@ -526,26 +526,26 @@
   flex-direction: column;
   gap: 4px;
 }
-.ad-safety-label {
+.an-safety-label {
   font-size: 13px;
   color: var(--mint-text);
   font-weight: 700;
 }
-.ad-safety-value {
+.an-safety-value {
   font-size: 23px;
   font-weight: 800;
   color: #2c5540;
 }
-.ad-safety-sub {
+.an-safety-sub {
   font-size: 12px;
   color: var(--mint-text);
 }
-.ad-tilerow {
+.an-tilerow {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
 }
-.ad-tile {
+.an-tile {
   border-radius: 20px;
   padding: 18px;
   display: flex;
@@ -553,52 +553,52 @@
   gap: 6px;
   align-items: flex-start;
 }
-.ad-tile.is-pink {
+.an-tile.is-pink {
   background: var(--coral-bg);
 }
-.ad-tile.is-orange {
+.an-tile.is-orange {
   background: #ffe6c2;
 }
-.ad-tile-big {
+.an-tile-big {
   font-size: 24px;
   font-weight: 800;
 }
-.ad-tile-label {
+.an-tile-label {
   font-size: 12px;
   color: var(--muted);
 }
 
 /* カテゴリ別の月推移（積み上げ棒）＋ 支出トップ5 */
-.ad-stack {
+.an-stack {
   margin: 20px 0;
 }
-.ad-budget {
+.an-budget {
   margin-top: 20px;
 }
-.ad-note {
+.an-note {
   margin: -4px 0 12px;
   font-size: 12px;
   color: var(--muted);
 }
-.ad-legend-inline {
+.an-legend-inline {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 16px;
   margin-top: 8px;
 }
-.ad-legend-chip {
+.an-legend-chip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   font-size: 13px;
   color: var(--text);
 }
-.ad-top {
+.an-top {
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.ad-top-row {
+.an-top-row {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -606,10 +606,10 @@
   border-bottom: 1px solid var(--line);
   font-size: 14px;
 }
-.ad-top-row:last-child {
+.an-top-row:last-child {
   border-bottom: none;
 }
-.ad-top-rank {
+.an-top-rank {
   width: 22px;
   height: 22px;
   flex: 0 0 22px;
@@ -621,25 +621,25 @@
   display: grid;
   place-items: center;
 }
-.ad-top-name {
+.an-top-name {
   flex: 1;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.ad-top-memo {
+.an-top-memo {
   color: var(--muted);
   font-style: normal;
   font-size: 12px;
   margin-left: 6px;
 }
-.ad-top-date {
+.an-top-date {
   color: var(--muted);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
-.ad-top-amt {
+.an-top-amt {
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
@@ -1199,9 +1199,9 @@
   .kd-grid {
     grid-template-columns: 1fr;
   }
-  .ad-main,
-  .ad-lower,
-  .ad-donut-wrap {
+  .an-main,
+  .an-lower,
+  .an-donut-wrap {
     grid-template-columns: 1fr;
   }
   .id-room,
