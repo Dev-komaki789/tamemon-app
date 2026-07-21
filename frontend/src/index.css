@@ -39,3 +39,13 @@ svg {
    旧画面専用だったが、新デザインのボタンにも効いて
    「丸ボタンの中身が右にずれる」「ホバーで緑背景が文字に被る」不具合を出していたため撤去。
    新デザインの各部品は自前でスタイルを持っている。 */
+
+/* rechartsのグラフを触ったときに出るブラウザのフォーカス枠（黒い四角）を消す */
+.recharts-wrapper:focus,
+.recharts-wrapper *:focus,
+.recharts-surface:focus,
+.recharts-sector:focus,
+.recharts-wrapper svg:focus,
+.recharts-wrapper svg *:focus {
+  outline: none;
+}

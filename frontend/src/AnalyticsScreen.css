@@ -92,6 +92,11 @@
   align-items: center;
   justify-content: center;
   pointer-events: none;
+  z-index: 1; /* 中央の合計は控えめな重なり順に */
+}
+/* カテゴリを触ったときの数値（ツールチップ）は中央の合計より前面に出す */
+.as-donut .recharts-tooltip-wrapper {
+  z-index: 5 !important;
 }
 .as-donut-total-label {
   font-size: 12px;

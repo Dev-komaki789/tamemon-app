@@ -164,6 +164,14 @@ _frontend_url = os.environ.get("FRONTEND_URL")
 if _frontend_url:
     CORS_ALLOWED_ORIGINS.append(_frontend_url)
 
+# 開発中(DEBUG)は localhost / 127.0.0.1 の「どのポートでも」許可する。
+# （Viteは5173が埋まっていると5174,5175…と自動でずれるため、ポート固定だと弾かれる）
+if DEBUG:
+    CORS_ALLOWED_ORIGIN_REGEXES = [
+        r"^http://localhost:\d+$",
+        r"^http://127\.0\.0\.1:\d+$",
+    ]
+
 # DRF（REST framework）の共通設定
 REST_FRAMEWORK = {
     # 送り主の判定方法：トークン認証（誰かを特定して request.user に入れる）

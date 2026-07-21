@@ -83,6 +83,7 @@
   font-size: 11px;
   font-weight: 600;
   display: flex;
+  flex: 1 1 0; /* 5項目を等幅に → ラベルの長さに関係なく中央が真ん中に来る */
   flex-direction: column; /* アイコンの上にラベル（縦） */
   align-items: center;
   gap: 2px;
@@ -97,6 +98,7 @@
   color: var(--text);
 }
 .cozy-nav-add {
+  flex: 0 0 52px; /* 中央ボタンだけは伸縮させず固定幅（左右2個ずつが等幅なので真ん中に来る） */
   width: 52px;
   height: 52px;
   border-radius: 999px;
