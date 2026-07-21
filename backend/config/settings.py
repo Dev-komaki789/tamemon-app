@@ -105,6 +105,7 @@ DATABASES = {
 if os.environ.get("DATABASE_URL"):
     DATABASES['default'] = dj_database_url.config(
         conn_max_age=600,
+        conn_health_checks=True,  # 使い回す接続が生きているか毎回確認（Neonが眠って切れても自動で貼り直す）
         ssl_require=True,
     )
 

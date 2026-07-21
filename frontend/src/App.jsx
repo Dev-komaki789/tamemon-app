@@ -73,15 +73,24 @@ function App() {
   // 支出一覧を取得（トークン付き）
   const loadTransactions = () => {
     fetch(`${API}/api/transactions/`, { headers: authHeaders() })
-      .then((res) => res.json())
-      .then((data) => setTransactions(data));
+      .then((res) => {
+        if (!res.ok) throw new Error("transactions取得失敗"); // 500等はここで弾く
+        return res.json();
+      })
+      // 配列のときだけ反映（エラー応答で0件表示になるのを防ぐ）
+      .then((data) => { if (Array.isArray(data)) setTransactions(data); })
+      .catch((e) => console.warn(e)); // 失敗時は既存の一覧を残す（空で上書きしない）
   };
 
   // カテゴリ一覧を取得（トークン付き）
   const loadCategories = () => {
     fetch(`${API}/api/categories/`, { headers: authHeaders() })
-      .then((res) => res.json())
-      .then((data) => setCategories(data));
+      .then((res) => {
+        if (!res.ok) throw new Error("categories取得失敗");
+        return res.json();
+      })
+      .then((data) => { if (Array.isArray(data)) setCategories(data); })
+      .catch((e) => console.warn(e));
   };
 
   // 自分の財布（コイン）を取得
