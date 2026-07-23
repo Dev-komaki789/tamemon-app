@@ -137,7 +137,7 @@ function InputDesktop({ categories, onSubmit, onDone }) {
               disabled={!canSubmit}
               onClick={handleSave}
             >
-              🌱 保存して庭へ
+              🌱 そっと記録する
             </button>
           </div>
         </div>
