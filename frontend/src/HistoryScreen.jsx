@@ -77,10 +77,6 @@ function HistoryScreen({ token, transactions, categories, onNavigate }) {
   const sortedDates = Object.keys(groups).sort((a, b) => (a < b ? 1 : -1));
 
   // ---- キャラ（しろくま）のひとこと：今の状況に合わせて ----
-  const nowD = new Date();
-  const isCurrentMonth =
-    ymStr(ym) ===
-    `${nowD.getFullYear()}-${String(nowD.getMonth() + 1).padStart(2, "0")}`;
   // 予算を一番オーバーしているカテゴリ
   const overCat = [...budgets]
     .filter((b) => b.over)
@@ -94,18 +90,6 @@ function HistoryScreen({ token, transactions, categories, onNavigate }) {
     }
     if (income > 0) {
       if (savings > 0) {
-        // 今月なら着地予測（このペースだといくら貯まりそうか）
-        if (isCurrentMonth && total > 0) {
-          const dim = new Date(
-            nowD.getFullYear(),
-            nowD.getMonth() + 1,
-            0
-          ).getDate();
-          const projExp = Math.round((total / nowD.getDate()) * dim);
-          const projSave = income - projExp;
-          if (projSave > 0)
-            return `いい調子！ このペースだと今月は約 ¥${projSave.toLocaleString()} 貯金できそうだよ🐻‍❄️`;
-        }
         return `今月は ¥${savings.toLocaleString()} 貯金できてるね！ えらい🐻‍❄️`;
       }
       return "今月は支出が収入を上回ってるよ。ムリなく見直していこう🐻‍❄️";

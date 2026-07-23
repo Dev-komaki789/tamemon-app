@@ -66,10 +66,6 @@ function LedgerDesktop({ token, transactions, categories }) {
   const sortedDates = Object.keys(groups).sort((a, b) => (a < b ? 1 : -1));
 
   // ---- キャラ（しろくま）のひとこと：今の状況に合わせて ----
-  const nowD = new Date();
-  const isCurrentMonth =
-    ymStr(ym) ===
-    `${nowD.getFullYear()}-${String(nowD.getMonth() + 1).padStart(2, "0")}`;
   const overCat = [...budgets]
     .filter((b) => b.over)
     .sort((a, b) => b.spent - b.budget - (a.spent - a.budget))[0];
@@ -82,16 +78,6 @@ function LedgerDesktop({ token, transactions, categories }) {
     }
     if (income > 0) {
       if (savings > 0) {
-        if (isCurrentMonth && total > 0) {
-          const dim = new Date(
-            nowD.getFullYear(),
-            nowD.getMonth() + 1,
-            0
-          ).getDate();
-          const projSave = income - Math.round((total / nowD.getDate()) * dim);
-          if (projSave > 0)
-            return `いい調子！ このペースだと今月は約 ¥${projSave.toLocaleString()} 貯金できそうだよ🐻‍❄️`;
-        }
         return `今月は ¥${savings.toLocaleString()} 貯金できてるね！ えらい🐻‍❄️`;
       }
       return "今月は支出が収入を上回ってるよ。ムリなく見直していこう🐻‍❄️";
