@@ -19,19 +19,24 @@ function CalendarScreen({ transactions, categories, onNavigate }) {
   const catInfo = (id) => categories.find((c) => c.id === id) || {};
 
   // この月の日別合計と、明細
-  const { totals, monthTotal, monthStr } = useMemo(() => {
+  const { totals, monthTotal, incomeTotal, monthStr } = useMemo(() => {
     const mm = String(ym.m).padStart(2, "0");
     const prefix = `${ym.y}-${mm}`; // "YYYY-MM"
-    const totals = {}; // "YYYY-MM-DD" -> 合計
-    let monthTotal = 0;
+    const totals = {}; // "YYYY-MM-DD" -> 支出合計
+    let monthTotal = 0; // 支出合計
+    let incomeTotal = 0; // 収入合計
     for (const t of transactions) {
-      if (t.date.startsWith(prefix)) {
+      if (!t.date.startsWith(prefix)) continue;
+      if ((t.kind || "expense") === "income") {
+        incomeTotal += t.amount; // 収入は日別マスに出さず合計だけ
+      } else {
         totals[t.date] = (totals[t.date] || 0) + t.amount;
         monthTotal += t.amount;
       }
     }
-    return { totals, monthTotal, monthStr: prefix };
+    return { totals, monthTotal, incomeTotal, monthStr: prefix };
   }, [transactions, ym]);
+  const savings = incomeTotal - monthTotal; // 貯金額
 
   // カレンダーのマス目を作る（先頭の曜日ぶん空白＋日数）
   const cells = [];
@@ -52,9 +57,11 @@ function CalendarScreen({ transactions, categories, onNavigate }) {
     });
   };
 
-  // 選択日の明細
+  // 選択日の明細（支出のみ）
   const dayItems = selected
-    ? transactions.filter((t) => t.date === selected)
+    ? transactions.filter(
+        (t) => t.date === selected && (t.kind || "expense") === "expense"
+      )
     : [];
 
   return (
@@ -73,9 +80,22 @@ function CalendarScreen({ transactions, categories, onNavigate }) {
           </button>
         </header>
 
-        {/* 今月の合計 */}
-        <div className="cal-total">
-          今月の支出 <strong>¥{monthTotal.toLocaleString()}</strong>
+        {/* 今月の収入 / 支出 / 貯金 */}
+        <div className="cal-io">
+          <div className="cal-io-item">
+            <span>収入</span>
+            <strong className="is-income">¥{incomeTotal.toLocaleString()}</strong>
+          </div>
+          <div className="cal-io-item">
+            <span>支出</span>
+            <strong>¥{monthTotal.toLocaleString()}</strong>
+          </div>
+          <div className="cal-io-item">
+            <span>貯金</span>
+            <strong className={savings < 0 ? "is-over" : "is-income"}>
+              ¥{savings.toLocaleString()}
+            </strong>
+          </div>
         </div>
 
         {/* ===== カレンダー本体 ===== */}

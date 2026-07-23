@@ -45,6 +45,8 @@ function LedgerDesktop({ token, transactions, categories }) {
   const catInfo = (id) => categories.find((c) => c.id === id) || {};
 
   const total = summary ? summary.total : 0;
+  const income = summary ? summary.income_total || 0 : 0; // 収入合計
+  const savings = income - total; // 貯金額
   const percent = summary ? summary.percent : null;
   const budgetTotal = budgets.reduce((s, b) => s + b.budget, 0);
   const remaining = budgetTotal - budgets.reduce((s, b) => s + b.spent, 0);
@@ -58,9 +60,47 @@ function LedgerDesktop({ token, transactions, categories }) {
   const groups = {};
   for (const t of transactions) {
     if (!t.date.startsWith(monthPrefix)) continue;
+    if ((t.kind || "expense") !== "expense") continue; // 収入はリストに出さない
     (groups[t.date] = groups[t.date] || []).push(t);
   }
   const sortedDates = Object.keys(groups).sort((a, b) => (a < b ? 1 : -1));
+
+  // ---- キャラ（しろくま）のひとこと：今の状況に合わせて ----
+  const nowD = new Date();
+  const isCurrentMonth =
+    ymStr(ym) ===
+    `${nowD.getFullYear()}-${String(nowD.getMonth() + 1).padStart(2, "0")}`;
+  const overCat = [...budgets]
+    .filter((b) => b.over)
+    .sort((a, b) => b.spent - b.budget - (a.spent - a.budget))[0];
+  const mascotSay = () => {
+    if (overCat) {
+      const n = catInfo(overCat.category).name || "カテゴリ";
+      return `「${n}」が予算を ¥${(
+        overCat.spent - overCat.budget
+      ).toLocaleString()} オーバー！ ここを見直してみよう🐻‍❄️`;
+    }
+    if (income > 0) {
+      if (savings > 0) {
+        if (isCurrentMonth && total > 0) {
+          const dim = new Date(
+            nowD.getFullYear(),
+            nowD.getMonth() + 1,
+            0
+          ).getDate();
+          const projSave = income - Math.round((total / nowD.getDate()) * dim);
+          if (projSave > 0)
+            return `いい調子！ このペースだと今月は約 ¥${projSave.toLocaleString()} 貯金できそうだよ🐻‍❄️`;
+        }
+        return `今月は ¥${savings.toLocaleString()} 貯金できてるね！ えらい🐻‍❄️`;
+      }
+      return "今月は支出が収入を上回ってるよ。ムリなく見直していこう🐻‍❄️";
+    }
+    if (budgets.length > 0) {
+      return "予算内でいい調子！ 収入も記録すると貯金額が見えるよ🐻‍❄️";
+    }
+    return "今日もコツコツ記録していこう🐻‍❄️";
+  };
 
   return (
     <div>
@@ -131,7 +171,22 @@ function LedgerDesktop({ token, transactions, categories }) {
                 </span>
               )}
             </div>
-            <div className="ld-sum-amt">¥{total.toLocaleString()}</div>
+            <div className="ld-io">
+              <div className="ld-io-item">
+                <span>収入</span>
+                <strong className="is-income">¥{income.toLocaleString()}</strong>
+              </div>
+              <div className="ld-io-item">
+                <span>支出</span>
+                <strong>¥{total.toLocaleString()}</strong>
+              </div>
+              <div className="ld-io-item">
+                <span>貯金</span>
+                <strong className={savings < 0 ? "is-over" : "is-income"}>
+                  ¥{savings.toLocaleString()}
+                </strong>
+              </div>
+            </div>
             {budgetTotal > 0 ? (
               <>
                 <div className="ld-sum-bar">
@@ -139,6 +194,7 @@ function LedgerDesktop({ token, transactions, categories }) {
                 </div>
                 <div className="ld-sum-row">
                   <span>予算 ¥{budgetTotal.toLocaleString()}</span>
+                  <span>使用 ¥{(budgetTotal - remaining).toLocaleString()}</span>
                   <span>
                     残り <strong>¥{remaining.toLocaleString()}</strong>
                   </span>
@@ -150,8 +206,8 @@ function LedgerDesktop({ token, transactions, categories }) {
           </section>
 
           <section className="ld-mascot pcx-card">
-            <span className="ld-mascot-av">🐰</span>
-            <p>「コツコツ記録できてるね！ この調子でいこう♪」</p>
+            <span className="ld-mascot-av">🐻‍❄️</span>
+            <p>「{mascotSay()}」</p>
           </section>
         </aside>
       </div>

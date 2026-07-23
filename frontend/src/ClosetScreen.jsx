@@ -8,7 +8,7 @@ import "./ClosetScreen.css";
 
 // 仮：着替えアイテム（owned=所持, locked=未所持）
 const OUTFITS = [
-  { id: 1, name: "デフォルト", emoji: "🐰", category: "base", owned: true },
+  { id: 1, name: "デフォルト", emoji: "🐻‍❄️", category: "base", owned: true },
   { id: 2, name: "花かんむり", emoji: "🌸", category: "head", owned: true },
   { id: 3, name: "麦わら帽子", emoji: "👒", category: "head", owned: true },
   { id: 4, name: "リボン", emoji: "🎀", category: "head", owned: false },
@@ -34,7 +34,7 @@ function ClosetScreen({ onNavigate }) {
 
   const handlePick = (o) => {
     if (!o.owned) {
-      alert(`「${o.name}」はまだ持っていません（ショップで入手予定）🐰`);
+      alert(`「${o.name}」はまだ持っていません（ショップで入手予定）🐻‍❄️`);
       return;
     }
     setEquipped(o.id);
@@ -52,7 +52,7 @@ function ClosetScreen({ onNavigate }) {
         {/* プレビュー（うさぎ＋装備中アイテム）*/}
         <section className="cl-preview">
           <div className="cl-preview-char">
-            🐰
+            🐻‍❄️
             <span className="cl-preview-item">{current ? current.emoji : ""}</span>
           </div>
           <div className="cl-preview-name">

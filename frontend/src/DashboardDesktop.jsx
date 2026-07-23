@@ -39,15 +39,18 @@ function DashboardDesktop({ token, transactions, categories, onNavigate }) {
 
   const catInfo = (id) => categories.find((c) => c.id === id) || {};
 
-  const total = summary ? summary.total : 0;
+  const total = summary ? summary.total : 0; // 支出合計
+  const income = summary ? summary.income_total || 0 : 0; // 収入合計
+  const savings = income - total; // 貯金額（収入 − 支出）
   const budgetTotal = budgets.reduce((s, b) => s + b.budget, 0);
   const budgetSpent = budgets.reduce((s, b) => s + b.spent, 0);
   const remaining = budgetTotal - budgetSpent;
 
-  // 最近の記録（日付の新しい順・上位4件）
+  // 最近の記録（支出のみ・日付の新しい順・上位4件）
   const recent = useMemo(
     () =>
       [...transactions]
+        .filter((t) => (t.kind || "expense") === "expense")
         .sort((a, b) => (a.date < b.date ? 1 : -1))
         .slice(0, 4),
     [transactions]
@@ -79,7 +82,7 @@ function DashboardDesktop({ token, transactions, categories, onNavigate }) {
     <div className="dd">
       {/* ===== 上部：タイトル＋レベルバッジ ===== */}
       <div className="dd-top">
-        <h1 className="dd-title">🐰 貯めモン</h1>
+        <h1 className="dd-title">🐻‍❄️ 貯めモン</h1>
         <div className="dd-levelbadge">🪙 コインを貯めよう</div>
       </div>
 
@@ -142,27 +145,42 @@ function DashboardDesktop({ token, transactions, categories, onNavigate }) {
             </div>
             <div className="dd-stats">
               <div className="dd-stat">
-                <span className="dd-stat-label">今月の支出合計</span>
+                <span className="dd-stat-label">収入合計</span>
+                <span className="dd-stat-value is-income">
+                  ¥{income.toLocaleString()}
+                </span>
+              </div>
+              <div className="dd-stat">
+                <span className="dd-stat-label">支出合計</span>
                 <span className="dd-stat-value">¥{total.toLocaleString()}</span>
               </div>
               <div className="dd-stat is-accent">
-                <span className="dd-stat-label">予算残り</span>
-                <span className="dd-stat-value">
-                  ¥{(budgetTotal > 0 ? remaining : 0).toLocaleString()}
+                <span className="dd-stat-label">貯金額</span>
+                <span
+                  className={
+                    "dd-stat-value " + (savings < 0 ? "is-over" : "is-income")
+                  }
+                >
+                  ¥{savings.toLocaleString()}
                 </span>
               </div>
             </div>
 
-            {/* 予算バー（カテゴリ別・上位2件）*/}
-            {budgets.slice(0, 2).map((b) => {
+            {/* 予算（カテゴリ別・全件。各カテゴリの節約額＝予算−支出も表示）*/}
+            {budgets.map((b) => {
               const c = catInfo(b.category);
               const pct = b.budget > 0 ? Math.min((b.spent / b.budget) * 100, 100) : 0;
+              const saved = b.budget - b.spent; // 節約額（マイナスなら超過）
               return (
                 <div key={b.category} className="dd-budget">
                   <div className="dd-budget-row">
                     <span>{c.name || "カテゴリ"}</span>
                     <span>
                       ¥{b.spent.toLocaleString()} / ¥{b.budget.toLocaleString()}
+                      <span className={"dd-saved" + (saved < 0 ? " is-over" : "")}>
+                        （{saved < 0 ? "超過" : "節約"} ¥
+                        {Math.abs(saved).toLocaleString()}）
+                      </span>
                     </span>
                   </div>
                   <div className="dd-budget-bar">

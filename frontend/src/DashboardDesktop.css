@@ -350,3 +350,27 @@
   border-radius: 999px;
   padding: 10px 22px;
 }
+
+/* 収支3項目＋節約額 */
+.dd-stats {
+  display: flex;
+  gap: 12px;
+}
+.dd-stat {
+  flex: 1;
+}
+.dd-stat-value.is-income {
+  color: var(--mint-text);
+}
+.dd-stat-value.is-over {
+  color: var(--coral-text);
+}
+.dd-saved {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mint-text);
+  margin-left: 6px;
+}
+.dd-saved.is-over {
+  color: var(--coral-text);
+}

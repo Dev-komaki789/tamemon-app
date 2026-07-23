@@ -16,7 +16,7 @@ function SettingsDesktop({ username = "ユーザー", onLogout, onNavigate }) {
       </div>
 
       <section className="sed-profile pcx-card">
-        <div className="sed-avatar">🐰</div>
+        <div className="sed-avatar">🐻‍❄️</div>
         <div>
           <div className="sed-name">{username} さん</div>
           <div className="sed-level">Lv.12 育ての親</div>
@@ -31,7 +31,7 @@ function SettingsDesktop({ username = "ユーザー", onLogout, onNavigate }) {
             onClick={() =>
               r.screen
                 ? onNavigate && onNavigate(r.screen)
-                : alert(`「${r.label}」は準備中です🐰`)
+                : alert(`「${r.label}」は準備中です🐻‍❄️`)
             }
           >
             <span className="sed-row-icon">{r.icon}</span>

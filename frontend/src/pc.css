@@ -11,7 +11,11 @@
 .pc-sidebar {
   width: 240px;
   flex: 0 0 240px;
-  min-height: 100vh;
+  /* 画面の高さに固定し、メインが長くても一緒に伸びないようにする
+     （伸びると下端の「記録」「ログアウト」が画面外に押し出されるため）*/
+  height: 100vh;
+  align-self: flex-start; /* stretch を打ち消して縦に伸ばさない */
+  overflow-y: auto; /* サイドバー自体が高い時だけ内部スクロール */
   background: #f4efe6;
   border-right: 1px solid var(--line);
   padding: 28px 20px;
@@ -452,8 +456,14 @@
   color: var(--muted);
 }
 .an-donut-center strong {
-  font-size: 20px;
+  font-size: 28px;
   font-weight: 800;
+}
+/* 先月比タイルの補足テキスト */
+.an-tile-sub {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
 }
 .an-legend {
   margin-top: 10px;
@@ -1632,4 +1642,72 @@
   .shd-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+}
+
+/* 入力：収入/支出の切り替えトグル */
+.id-kind {
+  display: flex;
+  gap: 6px;
+  background: var(--line);
+  border-radius: 999px;
+  padding: 4px;
+  margin-bottom: 18px;
+}
+.id-kind-btn {
+  flex: 1;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--muted);
+  padding: 10px 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.id-kind-btn.is-active {
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 2px 6px -2px rgba(74, 62, 53, 0.3);
+}
+.id-kind-btn.is-income.is-active {
+  color: var(--mint-text);
+}
+
+/* PC家計簿・カレンダーの 収入/支出/貯金 */
+.ld-io {
+  display: flex;
+  gap: 10px;
+  margin: 6px 0 12px;
+}
+.ld-io-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ld-io-item span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.ld-io-item strong {
+  font-size: 18px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.ld-io-item strong.is-income {
+  color: var(--mint-text);
+}
+.ld-io-item strong.is-over {
+  color: var(--coral-text);
+}
+.cd-sum-stats {
+  display: flex;
+  gap: 12px;
+}
+.cd-sum-stat {
+  flex: 1;
+}
+.cd-sum-stat strong.is-income {
+  color: var(--mint-text);
 }

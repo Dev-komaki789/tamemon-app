@@ -42,7 +42,7 @@ function MissionsScreen({ onNavigate }) {
       <div className="cozy-screen">
         {/* ===== ヘッダー ===== */}
         <header className="cozy-header">
-          <span className="ms-avatar">🐰</span>
+          <span className="ms-avatar">🐻‍❄️</span>
           <h1 className="cozy-title">ミッション</h1>
           <span className="cozy-header-icon">🔔</span>
         </header>
@@ -116,7 +116,7 @@ function MissionsScreen({ onNavigate }) {
                   className={"ms-claim" + (done ? " is-ready" : "")}
                   disabled={!done}
                   onClick={() =>
-                    alert("報酬の受け取りは準備中です（コイン/XP連携はこれから）🐰")
+                    alert("報酬の受け取りは準備中です（コイン/XP連携はこれから）🐻‍❄️")
                   }
                 >
                   {done ? "受け取る 🎁" : "挑戦中"}

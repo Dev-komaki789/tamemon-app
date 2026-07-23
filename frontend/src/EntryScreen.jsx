@@ -29,6 +29,18 @@ function EntryScreen({ categories, onSubmit, onNavigate, onDone }) {
   const [memo, setMemo] = useState("");
   const [saving, setSaving] = useState(false); // 二重送信ぼうし
   const [toast, setToast] = useState(false); // 「記録しました！」表示
+  const [kind, setKind] = useState("expense"); // 収入/支出の切替（既定は支出）
+
+  // 選んだ種別のカテゴリだけ表示（kind が無い旧データは支出扱い）
+  const shownCategories = categories.filter(
+    (c) => (c.kind || "expense") === kind
+  );
+
+  // 種別を切り替えたら選択中カテゴリはリセット（別リストになるため）
+  const switchKind = (k) => {
+    setKind(k);
+    setCategoryId("");
+  };
 
   // 電卓のキーを押したときの処理
   const pressKey = (key) => {
@@ -81,10 +93,28 @@ function EntryScreen({ categories, onSubmit, onNavigate, onDone }) {
       <div className="cozy-screen">
         {/* ===== ヘッダー ===== */}
         <header className="cozy-header">
-          <span className="es-avatar">🐰</span>
-          <h1 className="cozy-title">支出を記録</h1>
+          <span className="es-avatar">🐻‍❄️</span>
+          <h1 className="cozy-title">{kind === "income" ? "収入を記録" : "支出を記録"}</h1>
           <span className="cozy-header-icon">⚙️</span>
         </header>
+
+        {/* 収入 / 支出 の切り替え */}
+        <div className="es-kind">
+          <button
+            className={"es-kind-btn" + (kind === "expense" ? " is-active" : "")}
+            onClick={() => switchKind("expense")}
+          >
+            支出
+          </button>
+          <button
+            className={
+              "es-kind-btn is-income" + (kind === "income" ? " is-active" : "")
+            }
+            onClick={() => switchKind("income")}
+          >
+            収入
+          </button>
+        </div>
 
         {/* 成功トースト */}
         {toast && <div className="es-toast">🌱 そっと記録しました</div>}
@@ -100,7 +130,7 @@ function EntryScreen({ categories, onSubmit, onNavigate, onDone }) {
 
         {/* ===== カテゴリ選択（横スクロールのチップ）===== */}
         <section className="es-chips">
-          {categories.map((c) => {
+          {shownCategories.map((c) => {
             const active = String(c.id) === String(categoryId);
             return (
               <button
@@ -144,7 +174,7 @@ function EntryScreen({ categories, onSubmit, onNavigate, onDone }) {
             <input
               type="text"
               className="es-memo-input"
-              placeholder="何に使いましたか？"
+              placeholder={kind === "income" ? "何の収入ですか？" : "何に使いましたか？"}
               value={memo}
               onChange={(e) => setMemo(e.target.value)}
             />

@@ -90,7 +90,7 @@ function ShopScreen({ token, coins = 0, onCoinsChange, onNavigate }) {
 
         {/* ===== マスコットのひとこと ===== */}
         <section className="shop-mascot">
-          <div className="shop-mascot-avatar">🐰</div>
+          <div className="shop-mascot-avatar">🐻‍❄️</div>
           <div className="shop-mascot-bubble">
             「おつかれさま！ 貯まったコインで、お部屋を素敵にしませんか？」
           </div>

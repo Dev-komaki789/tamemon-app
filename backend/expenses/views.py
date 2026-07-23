@@ -51,7 +51,11 @@ class TransactionViewSet(viewsets.ModelViewSet):
 
     # 新規作成時、持ち主をログイン中ユーザーにする＋記録のごほうびにコインを付与
     def perform_create(self, serializer):
-        serializer.save(user=self.request.user)
+        obj = serializer.save(user=self.request.user)
+        # 収入/支出はカテゴリの kind に合わせる（収入カテゴリなら income）
+        if obj.category and obj.kind != obj.category.kind:
+            obj.kind = obj.category.kind
+            obj.save(update_fields=["kind"])
         # その人の財布を用意（無ければ作る）してコインを加算
         profile, _ = PlayerProfile.objects.get_or_create(user=self.request.user)
         profile.coins += COINS_PER_RECORD

@@ -168,3 +168,65 @@
   line-height: 1.7;
   box-shadow: 0 8px 18px -12px rgba(74, 62, 53, 0.3);
 }
+
+/* 収入 / 支出 / 貯金 の3項目 */
+.ch-io {
+  display: flex;
+  gap: 8px;
+  margin: 6px 0 4px;
+}
+.ch-io-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ch-io-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+.ch-io-val {
+  font-size: 18px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.ch-io-val.is-income {
+  color: var(--mint-text);
+}
+.ch-io-val.is-over {
+  color: var(--coral-text);
+}
+
+/* しろくまキャラのひとこと（吹き出し） */
+.ch-mascot {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 14px 0;
+}
+.ch-mascot-face {
+  font-size: 30px;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+.ch-mascot-bubble {
+  position: relative;
+  background: var(--mint-bg);
+  color: var(--mint-text);
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  font-weight: 600;
+}
+.ch-mascot-bubble::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 14px;
+  width: 12px;
+  height: 12px;
+  background: var(--mint-bg);
+  transform: rotate(45deg);
+}

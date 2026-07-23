@@ -21,6 +21,7 @@ function CategoryManager({ token, categories, onChanged }) {
   // 新規追加フォーム
   const [newName, setNewName] = useState("");
   const [newColor, setNewColor] = useState(SWATCHES[0]);
+  const [newKind, setNewKind] = useState("expense"); // 収入/支出
   // 編集中の行（id）と、その一時値
   const [editId, setEditId] = useState(null);
   const [editName, setEditName] = useState("");
@@ -38,7 +39,7 @@ function CategoryManager({ token, categories, onChanged }) {
     fetch(CAT_API, {
       method: "POST",
       headers: authJson,
-      body: JSON.stringify({ name: newName.trim(), color: newColor }),
+      body: JSON.stringify({ name: newName.trim(), color: newColor, kind: newKind }),
     })
       .then((res) => {
         if (!res.ok) throw new Error("追加に失敗しました");
@@ -81,7 +82,7 @@ function CategoryManager({ token, categories, onChanged }) {
   const handleDelete = (c) => {
     if (
       !window.confirm(
-        `「${c.name}」を削除しますか？\n※このカテゴリの支出データも全て一緒に削除されます。`
+        `「${c.name}」を削除しますか？\n※このカテゴリの記録データも全て一緒に削除されます。`
       )
     )
       return;
@@ -116,6 +117,23 @@ function CategoryManager({ token, categories, onChanged }) {
       {/* 追加フォーム */}
       <form className="cm-add" onSubmit={handleAdd}>
         <div className="cm-add-title">カテゴリを追加</div>
+        {/* 収入 / 支出 の切り替え */}
+        <div className="cm-kind">
+          <button
+            type="button"
+            className={"cm-kind-btn" + (newKind === "expense" ? " is-on" : "")}
+            onClick={() => setNewKind("expense")}
+          >
+            支出
+          </button>
+          <button
+            type="button"
+            className={"cm-kind-btn" + (newKind === "income" ? " is-on" : "")}
+            onClick={() => setNewKind("income")}
+          >
+            収入
+          </button>
+        </div>
         <input
           className="cm-input"
           type="text"
@@ -129,51 +147,65 @@ function CategoryManager({ token, categories, onChanged }) {
         </button>
       </form>
 
-      {/* 一覧 */}
-      <div className="cm-list">
-        {categories.map((c) =>
-          editId === c.id ? (
-            // 編集中の行
-            <div key={c.id} className="cm-row is-editing">
-              <input
-                className="cm-input"
-                type="text"
-                value={editName}
-                onChange={(e) => setEditName(e.target.value)}
-              />
-              {swatchRow(editColor, setEditColor)}
-              <div className="cm-row-actions">
-                <button className="cm-btn" onClick={() => setEditId(null)}>
-                  やめる
-                </button>
-                <button
-                  className="cm-btn is-primary"
-                  onClick={() => handleSave(c.id)}
-                >
-                  保存
-                </button>
-              </div>
+      {/* 一覧（上のトグルで選んだ種別のカテゴリだけ表示）*/}
+      {[newKind].map((k) => {
+        const list = categories.filter((c) => (c.kind || "expense") === k);
+        if (list.length === 0) return null;
+        return (
+          <div key={k} className="cm-group">
+            <div className="cm-group-title">
+              {k === "income" ? "収入カテゴリ" : "支出カテゴリ"}
             </div>
-          ) : (
-            // 通常の行
-            <div key={c.id} className="cm-row">
-              <span
-                className="cm-dot"
-                style={{ background: c.color || "#ccc" }}
-              >
-                <CategoryIcon name={c.name} />
-              </span>
-              <span className="cm-name">{c.name}</span>
-              <button className="cm-icon-btn" onClick={() => startEdit(c)}>
-                ✏️
-              </button>
-              <button className="cm-icon-btn" onClick={() => handleDelete(c)}>
-                🗑️
-              </button>
+            <div className="cm-list">
+              {list.map((c) =>
+                editId === c.id ? (
+                  // 編集中の行
+                  <div key={c.id} className="cm-row is-editing">
+                    <input
+                      className="cm-input"
+                      type="text"
+                      value={editName}
+                      onChange={(e) => setEditName(e.target.value)}
+                    />
+                    {swatchRow(editColor, setEditColor)}
+                    <div className="cm-row-actions">
+                      <button className="cm-btn" onClick={() => setEditId(null)}>
+                        やめる
+                      </button>
+                      <button
+                        className="cm-btn is-primary"
+                        onClick={() => handleSave(c.id)}
+                      >
+                        保存
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  // 通常の行
+                  <div key={c.id} className="cm-row">
+                    <span
+                      className="cm-dot"
+                      style={{ background: c.color || "#ccc" }}
+                    >
+                      <CategoryIcon name={c.name} />
+                    </span>
+                    <span className="cm-name">{c.name}</span>
+                    <button className="cm-icon-btn" onClick={() => startEdit(c)}>
+                      ✏️
+                    </button>
+                    <button
+                      className="cm-icon-btn"
+                      onClick={() => handleDelete(c)}
+                    >
+                      🗑️
+                    </button>
+                  </div>
+                )
+              )}
             </div>
-          )
-        )}
-      </div>
+          </div>
+        );
+      })}
     </div>
   );
 }

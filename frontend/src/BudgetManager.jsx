@@ -136,7 +136,9 @@ function BudgetManager({ token, categories, transactions }) {
       </p>
 
       <div className="bm-list">
-        {categories.map((c) => {
+        {categories
+          .filter((c) => (c.kind || "expense") === "expense")
+          .map((c) => {
           const spent = spentByCat[c.id] || 0;
           const b = budgetByCat[c.id];
           const budget = b ? b.amount : 0;

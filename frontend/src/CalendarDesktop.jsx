@@ -28,22 +28,26 @@ function CalendarDesktop({ token, transactions, categories }) {
 
   const catInfo = (id) => categories.find((c) => c.id === id) || {};
 
-  const { totals, monthTotal, prefix } = useMemo(() => {
+  const { totals, monthTotal, incomeTotal, prefix } = useMemo(() => {
     const p = `${ym.y}-${String(ym.m).padStart(2, "0")}`;
     const totals = {};
     let monthTotal = 0;
+    let incomeTotal = 0;
     for (const t of transactions) {
-      if (t.date.startsWith(p)) {
+      if (!t.date.startsWith(p)) continue;
+      if ((t.kind || "expense") === "income") {
+        incomeTotal += t.amount; // 収入は日別マスに出さず合計だけ
+      } else {
         totals[t.date] = (totals[t.date] || 0) + t.amount;
         monthTotal += t.amount;
       }
     }
-    return { totals, monthTotal, prefix: p };
+    return { totals, monthTotal, incomeTotal, prefix: p };
   }, [transactions, ym]);
 
+  const savings = incomeTotal - monthTotal; // 貯金額（収入 − 支出）
   const budgetTotal = budgets.reduce((s, b) => s + b.budget, 0);
   const remaining = budgetTotal - budgets.reduce((s, b) => s + b.spent, 0);
-  const progress = budgetTotal > 0 ? Math.min(Math.round((monthTotal / budgetTotal) * 100), 100) : 0;
 
   const cells = [];
   const startDay = new Date(ym.y, ym.m - 1, 1).getDay();
@@ -130,7 +134,7 @@ function CalendarDesktop({ token, transactions, categories }) {
             })}
           </section>
         ) : (
-          <div className="cd-hint pcx-card">日付をタップすると、その日の支出が見られます🐰</div>
+          <div className="cd-hint pcx-card">日付をタップすると、その日の支出が見られます🐻‍❄️</div>
         )}
 
         {/* 月のまとめ */}
@@ -138,24 +142,28 @@ function CalendarDesktop({ token, transactions, categories }) {
           <h2 className="pcx-card-title">{ym.m}月のまとめ</h2>
           <div className="cd-sum-stats">
             <div className="cd-sum-stat">
+              <span>収入合計</span>
+              <strong className="is-income">¥{incomeTotal.toLocaleString()}</strong>
+            </div>
+            <div className="cd-sum-stat">
               <span>支出合計</span>
               <strong className="is-red">¥{monthTotal.toLocaleString()}</strong>
             </div>
             <div className="cd-sum-stat">
-              <span>残り予算</span>
-              <strong>¥{(budgetTotal > 0 ? remaining : 0).toLocaleString()}</strong>
+              <span>貯金額</span>
+              <strong className={savings < 0 ? "is-red" : "is-income"}>
+                ¥{savings.toLocaleString()}
+              </strong>
             </div>
           </div>
-          <div className="cd-sum-progrow">
-            <span>今月の進捗</span>
-            <span>{progress}%</span>
-          </div>
-          <div className="cd-sum-bar">
-            <div className="cd-sum-fill" style={{ width: progress + "%" }} />
-          </div>
-          <div className="cd-sum-msg">
-            「順調ですね！ この調子で記録を続けましょう。」
-          </div>
+          {budgetTotal > 0 && (
+            <div className="cd-sum-progrow">
+              <span>予算の残り</span>
+              <strong className={remaining < 0 ? "is-red" : ""}>
+                ¥{remaining.toLocaleString()}
+              </strong>
+            </div>
+          )}
         </section>
       </div>
     </div>

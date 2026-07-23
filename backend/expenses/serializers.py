@@ -6,13 +6,15 @@ from .models import Category, Transaction, Budget, PlayerProfile, ShopItem
 class CategorySerializer(serializers.ModelSerializer):
     class Meta:
         model = Category
-        fields = ["id", "name", "color", "icon"]
+        fields = ["id", "name", "color", "icon", "kind"]
 
 
 class TransactionSerializer(serializers.ModelSerializer):
     class Meta:
         model = Transaction
-        fields = ["id", "category", "amount", "date", "memo", "is_fixed"]
+        # kind はサーバー側でカテゴリに合わせて設定するので read_only
+        fields = ["id", "category", "amount", "date", "memo", "is_fixed", "kind"]
+        read_only_fields = ["kind"]
 
 
 class RegisterSerializer(serializers.ModelSerializer):

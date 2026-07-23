@@ -38,7 +38,7 @@ function DesktopShell({ current, onNavigate, onLogout, children }) {
 
         {/* レベルカード */}
         <div className="pc-level">
-          <div className="pc-level-av">🐰</div>
+          <div className="pc-level-av">🐻‍❄️</div>
           <div>
             <div className="pc-level-t">レベル12</div>
             <div className="pc-level-s">節約家</div>
@@ -69,7 +69,7 @@ function DesktopShell({ current, onNavigate, onLogout, children }) {
         <div className="pc-side-bottom">
           <button className="pc-cta" onClick={() => go("entry")}>
             <Plus size={18} weight="bold" />
-            <span>支出を記録</span>
+            <span>収入・支出を記録</span>
           </button>
           <button className="pc-nav-item" onClick={() => onLogout && onLogout()}>
             <span className="pc-nav-emoji">

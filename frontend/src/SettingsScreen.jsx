@@ -24,7 +24,7 @@ function SettingsScreen({ username = "ユーザー", onLogout, onNavigate }) {
 
         {/* プロフィールカード */}
         <section className="set-profile">
-          <div className="set-avatar">🐰</div>
+          <div className="set-avatar">🐻‍❄️</div>
           <div className="set-profile-body">
             <div className="set-name">{username} さん</div>
             <div className="set-level">Lv.12 育ての親</div>
@@ -40,7 +40,7 @@ function SettingsScreen({ username = "ユーザー", onLogout, onNavigate }) {
               onClick={() =>
                 r.screen
                   ? onNavigate && onNavigate(r.screen)
-                  : alert(`「${r.label}」は準備中です🐰`)
+                  : alert(`「${r.label}」は準備中です🐻‍❄️`)
               }
             >
               <span className="set-row-icon">{r.icon}</span>

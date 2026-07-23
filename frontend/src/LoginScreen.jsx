@@ -26,7 +26,7 @@ function LoginScreen({ onLogin, onRegister }) {
   return (
     <div className="login">
       <div className="login-card">
-        <div className="login-mascot">🐰</div>
+        <div className="login-mascot">🐻‍❄️</div>
         <h1 className="login-title">貯めモン</h1>
         <p className="login-sub">節約するほど育つ家計簿</p>
 

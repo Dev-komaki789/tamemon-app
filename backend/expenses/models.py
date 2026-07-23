@@ -2,8 +2,11 @@ from django.db import models
 from django.contrib.auth.models import User  # Django標準のユーザー（名簿）
 
 
-# 支出カテゴリ（食費・交通など）
+# カテゴリ（支出：食費・交通など／収入：給料・株式など）
 class Category(models.Model):
+    # 収入カテゴリか支出カテゴリかの区別
+    KIND_CHOICES = [("expense", "支出"), ("income", "収入")]
+
     # このカテゴリの持ち主。今は null 許可（既存データを壊さないため）
     user = models.ForeignKey(
         User,
@@ -15,6 +18,8 @@ class Category(models.Model):
     name = models.CharField(max_length=50)                    # カテゴリ名（例: 食費）
     color = models.CharField(max_length=7, default="#888888") # 色コード（例: #ff6600）
     icon = models.CharField(max_length=50, blank=True)        # アイコン（任意）
+    # 収入/支出の区別（既存カテゴリはすべて支出扱い）
+    kind = models.CharField(max_length=10, choices=KIND_CHOICES, default="expense")
 
     def __str__(self):
         return self.name
@@ -39,6 +44,10 @@ class Transaction(models.Model):
     date = models.DateField()                            # 支出日
     memo = models.CharField(max_length=200, blank=True) # メモ（任意）
     is_fixed = models.BooleanField(default=False)        # 固定費フラグ（初期は変動費）
+    # 収入/支出の区別（保存時にカテゴリの kind に合わせる。既存データは支出扱い）
+    kind = models.CharField(
+        max_length=10, choices=Category.KIND_CHOICES, default="expense"
+    )
 
     def __str__(self):
         return f"{self.date} {self.category.name} {self.amount}円"

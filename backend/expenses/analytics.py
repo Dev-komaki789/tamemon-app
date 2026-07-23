@@ -10,7 +10,7 @@ from .models import Transaction, Budget   # ← Budget を追加
 # 月次サマリー：合計・カテゴリ別・前月比を返す
 class SummaryView(APIView):
     def get(self, request):
-        qs = Transaction.objects.filter(user=request.user).values("date", "amount", "category")
+        qs = Transaction.objects.filter(user=request.user).values("date", "amount", "category", "kind")
         df = pd.DataFrame(list(qs))
 
         month = request.query_params.get("month") or timezone.now().strftime("%Y-%m")
@@ -20,6 +20,7 @@ class SummaryView(APIView):
             return Response({
                 "month": month, "total": 0, "by_category": [],
                 "prev_total": 0, "diff": 0, "percent": None,
+                "income_total": 0, "savings": 0,
             })
 
         df["date"] = pd.to_datetime(df["date"])
@@ -28,12 +29,20 @@ class SummaryView(APIView):
         this_df = df[df["ym"] == month]
         prev_df = df[df["ym"] == prev_month]
 
-        total = int(this_df["amount"].sum())
-        prev_total = int(prev_df["amount"].sum())
+        # 合計・カテゴリ別・前月比は「支出(expense)」だけで計算する
+        this_exp = this_df[this_df["kind"] == "expense"]
+        prev_exp = prev_df[prev_df["kind"] == "expense"]
+
+        total = int(this_exp["amount"].sum())
+        prev_total = int(prev_exp["amount"].sum())
         diff = total - prev_total
         percent = round(diff / prev_total * 100, 1) if prev_total > 0 else None
 
-        grouped = this_df.groupby("category")["amount"].sum()
+        # 収入(income)の合計と、貯金額（収入 − 支出）
+        income_total = int(this_df[this_df["kind"] == "income"]["amount"].sum())
+        savings = income_total - total
+
+        grouped = this_exp.groupby("category")["amount"].sum()
         by_category = [
             {"category": int(cat), "total": int(amount)}
             for cat, amount in grouped.items()
@@ -42,14 +51,15 @@ class SummaryView(APIView):
         return Response({
             "month": month, "total": total, "by_category": by_category,
             "prev_total": prev_total, "diff": diff, "percent": percent,
+            "income_total": income_total, "savings": savings,
         })
 
 
 # 来月予測：直近3ヶ月の移動平均で見込み額を返す
 class ForecastView(APIView):
     def get(self, request):
-        # ① ユーザーの支出（日付と金額だけあればよい）
-        qs = Transaction.objects.filter(user=request.user).values("date", "amount")
+        # ① ユーザーの支出（収入は除く。日付と金額だけあればよい）
+        qs = Transaction.objects.filter(user=request.user, kind="expense").values("date", "amount")
         df = pd.DataFrame(list(qs))
 
         if df.empty:
@@ -79,8 +89,8 @@ class BudgetStatusView(APIView):
         # ① その月の予算（自分のぶん）を取得
         budgets = Budget.objects.filter(user=request.user, month=month).values("category", "amount")
 
-        # ② 自分の支出を取得し、その月のカテゴリ別実支出を集計
-        qs = Transaction.objects.filter(user=request.user).values("date", "amount", "category")
+        # ② 自分の支出（収入は除く）を取得し、その月のカテゴリ別実支出を集計
+        qs = Transaction.objects.filter(user=request.user, kind="expense").values("date", "amount", "category")
         df = pd.DataFrame(list(qs))
 
         spent_by_cat = {}  # {カテゴリid: 実支出額}

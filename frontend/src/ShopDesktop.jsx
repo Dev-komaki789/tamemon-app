@@ -73,7 +73,7 @@ function ShopDesktop({ token, coins = 0, onCoinsChange }) {
       </div>
 
       <div className="shd-mascot pcx-card">
-        <span className="shd-mascot-av">🐰</span>
+        <span className="shd-mascot-av">🐻‍❄️</span>
         <p>「貯まったコインで、お部屋を素敵にしませんか？」</p>
       </div>
 

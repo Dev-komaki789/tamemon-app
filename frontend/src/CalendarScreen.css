@@ -138,3 +138,35 @@
   font-size: 15px;
   font-weight: 700;
 }
+
+/* 収入 / 支出 / 貯金 */
+.cal-io {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.cal-io-item {
+  flex: 1;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cal-io-item span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.cal-io-item strong {
+  font-size: 16px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.cal-io-item strong.is-income {
+  color: var(--mint-text);
+}
+.cal-io-item strong.is-over {
+  color: var(--coral-text);
+}

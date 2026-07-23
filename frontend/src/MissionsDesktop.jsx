@@ -80,7 +80,7 @@ function MissionsDesktop() {
                   <button
                     className={"md-claim" + (done ? " is-ready" : "")}
                     disabled={!done}
-                    onClick={() => alert("報酬の受け取りは準備中です🐰")}
+                    onClick={() => alert("報酬の受け取りは準備中です🐻‍❄️")}
                   >
                     {done ? "報酬を受け取る" : "挑戦中"}
                   </button>

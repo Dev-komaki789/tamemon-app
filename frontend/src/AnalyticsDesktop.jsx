@@ -1,5 +1,5 @@
 // PC版「分析（お庭の分析）」（mockup/PCデザイン/_4 を再現）
-// 実データ：手元の transactions から集計。予算の健康度だけ budget-status API。
+// 実データ：手元の transactions から集計。予算の使用状況だけ budget-status API。
 // props: token, transactions, categories, onNavigate
 import { useEffect, useMemo, useState } from "react";
 import { API } from "./config";
@@ -41,10 +41,12 @@ function AnalyticsDesktop({ token, transactions, categories }) {
   const stats = useMemo(() => {
     const tm = ymStr(ym);
     const pm = prevYmStr(ym);
+    // 分析は支出のみ（収入は集計に混ぜない）
+    const txs = transactions.filter((t) => (t.kind || "expense") === "expense");
     const byMonth = {};
     const thisByCat = {};
     let prevTotal = 0;
-    for (const t of transactions) {
+    for (const t of txs) {
       const mkey = toYM(t.date);
       byMonth[mkey] = (byMonth[mkey] || 0) + t.amount;
       if (mkey === tm) thisByCat[t.category] = (thisByCat[t.category] || 0) + t.amount;
@@ -64,7 +66,7 @@ function AnalyticsDesktop({ token, transactions, categories }) {
       })
       .sort((a, b) => b.value - a.value);
     // 今月の支出トップ5（金額の多い順）
-    const top5 = transactions
+    const top5 = txs
       .filter((t) => toYM(t.date) === tm)
       .sort((a, b) => b.amount - a.amount)
       .slice(0, 5)
@@ -83,7 +85,7 @@ function AnalyticsDesktop({ token, transactions, categories }) {
     // 曜日別の支出（今月）: 0=日 … 6=土
     const WD = ["日", "月", "火", "水", "木", "金", "土"];
     const wdSum = [0, 0, 0, 0, 0, 0, 0];
-    for (const t of transactions) {
+    for (const t of txs) {
       // 変動費のみ（家賃などの固定費 is_fixed は除いて、使い方の傾向を見る）
       if (toYM(t.date) === tm && !t.is_fixed)
         wdSum[new Date(t.date).getDay()] += t.amount;
@@ -93,7 +95,7 @@ function AnalyticsDesktop({ token, transactions, categories }) {
     // カテゴリ別の月推移（直近6ヶ月 × 全カテゴリを積み上げ）
     const monthsList = Object.keys(byMonth).sort().slice(-6);
     const catTotal = {};
-    for (const t of transactions) catTotal[t.category] = (catTotal[t.category] || 0) + t.amount;
+    for (const t of txs) catTotal[t.category] = (catTotal[t.category] || 0) + t.amount;
     // 金額の多い順に全カテゴリを対象化（key は衝突しない文字列にする）
     const trendCats = Object.entries(catTotal)
       .sort((a, b) => b[1] - a[1])
@@ -113,7 +115,7 @@ function AnalyticsDesktop({ token, transactions, categories }) {
       for (const tc of trendCats) row[tc.key] = 0;
       return row;
     });
-    for (const t of transactions) {
+    for (const t of txs) {
       const mm = toYM(t.date);
       if (!(mm in idxByMonth)) continue;
       const tc = trendCats.find((x) => x.id === t.category);
@@ -124,7 +126,17 @@ function AnalyticsDesktop({ token, transactions, categories }) {
       row.total = trendCats.reduce((s, tc) => s + (row[tc.key] || 0), 0);
     }
 
-    return { total, percent, donut, top5, weekday, trendCats, catTrendData };
+    return {
+      total,
+      percent,
+      prevTotal,
+      diff: total - prevTotal,
+      donut,
+      top5,
+      weekday,
+      trendCats,
+      catTrendData,
+    };
   }, [transactions, categories, ym]);
 
   const message =
@@ -195,7 +207,7 @@ function AnalyticsDesktop({ token, transactions, categories }) {
           )}
         </section>
 
-        {/* 右サイド：ふりかえり＋先月比＋セーフティネット */}
+        {/* 右サイド：ふりかえり＋先月比 */}
         <aside className="an-side">
           <div className="an-update pcx-card">
             <div className="an-update-av">🌱</div>
@@ -205,17 +217,17 @@ function AnalyticsDesktop({ token, transactions, categories }) {
             </div>
           </div>
           <div className="an-tile is-pink">
+            <span className="an-tile-label">先月の支出</span>
             <span className="an-tile-big">
-              {stats.percent === null
-                ? "—"
-                : (stats.percent > 0 ? "+" : "") + stats.percent + "%"}
+              ¥{stats.prevTotal.toLocaleString()}
             </span>
-            <span className="an-tile-label">先月比</span>
-          </div>
-          <div className="an-safety">
-            <span className="an-safety-label">セーフティネット</span>
-            <strong className="an-safety-value">¥1,200,000</strong>
-            <span className="an-safety-sub">6ヶ月分の蓄え</span>
+            <span className="an-tile-sub">
+              {stats.percent === null
+                ? "先月のデータがありません"
+                : `今月は先月より ¥${Math.abs(stats.diff).toLocaleString()} ${
+                    stats.diff <= 0 ? "少ない" : "多い"
+                  }（${(stats.percent > 0 ? "+" : "") + stats.percent}%）`}
+            </span>
           </div>
         </aside>
       </div>
@@ -314,9 +326,9 @@ function AnalyticsDesktop({ token, transactions, categories }) {
         </section>
       </div>
 
-      {/* 予算の健康度（全幅） */}
+      {/* 予算の使用状況（全幅） */}
       <section className="pcx-card an-budget">
-        <h2 className="pcx-card-title">予算の健康度</h2>
+        <h2 className="pcx-card-title">予算の使用状況</h2>
         {budgets.length === 0 ? (
           <p className="pcx-muted">予算はまだ設定されていません</p>
         ) : (

@@ -133,3 +133,40 @@
   background: linear-gradient(135deg, #8a6a3e, #6f5531);
   color: #fff;
 }
+
+/* 収入 / 支出 の切り替えトグル（追加フォーム） */
+.cm-kind {
+  display: flex;
+  gap: 6px;
+  background: var(--line);
+  border-radius: 999px;
+  padding: 4px;
+  margin-bottom: 10px;
+}
+.cm-kind-btn {
+  flex: 1;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 8px 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.cm-kind-btn.is-on {
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 2px 6px -2px rgba(74, 62, 53, 0.3);
+}
+/* 一覧の 支出／収入 見出し */
+.cm-group {
+  margin-top: 18px;
+}
+.cm-group-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 0 0 8px 4px;
+}

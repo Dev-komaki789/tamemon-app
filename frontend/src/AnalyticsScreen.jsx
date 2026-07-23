@@ -56,13 +56,16 @@ function AnalyticsScreen({ token, transactions, categories, onNavigate }) {
     const tm = ymStr(ym); // 表示中の月
     const pm = prevYmStr(ym); // その前月
 
+    // 分析は支出のみ（収入は集計に混ぜない）
+    const txs = transactions.filter((t) => (t.kind || "expense") === "expense");
+
     // 月ごと合計（推移グラフ用）
     const byMonth = {};
     // 表示月・前月のカテゴリ別合計
     const thisByCat = {};
     const prevByCat = {};
 
-    for (const t of transactions) {
+    for (const t of txs) {
       const mkey = toYM(t.date);
       byMonth[mkey] = (byMonth[mkey] || 0) + t.amount;
       if (mkey === tm) thisByCat[t.category] = (thisByCat[t.category] || 0) + t.amount;
@@ -124,7 +127,7 @@ function AnalyticsScreen({ token, transactions, categories, onNavigate }) {
     }
 
     // 今月の支出トップ5（金額の多い順）
-    const top5 = transactions
+    const top5 = txs
       .filter((t) => toYM(t.date) === tm)
       .sort((a, b) => b.amount - a.amount)
       .slice(0, 5)
@@ -145,7 +148,7 @@ function AnalyticsScreen({ token, transactions, categories, onNavigate }) {
 
   // マスコットのひとこと（先月比で出し分け）
   const mascotMessage = () => {
-    if (stats.percent === null) return "今月のペース、いっしょに見てみよう🐰";
+    if (stats.percent === null) return "今月のペース、いっしょに見てみよう🐻‍❄️";
     if (stats.percent <= 0)
       return `今月は先月より ${Math.abs(stats.percent)}% 抑えられているよ！ その調子♪`;
     return `今月は先月より ${stats.percent}% 増えているみたい。ムリなく見直そう🍀`;
@@ -156,7 +159,7 @@ function AnalyticsScreen({ token, transactions, categories, onNavigate }) {
       <div className="cozy-screen">
         {/* ===== ヘッダー ===== */}
         <header className="cozy-header">
-          <span className="as-avatar">🐰</span>
+          <span className="as-avatar">🐻‍❄️</span>
           <h1 className="cozy-title">分析</h1>
           <span className="cozy-header-icon">🔔</span>
         </header>

@@ -58,6 +58,8 @@ function HistoryScreen({ token, transactions, categories, onNavigate }) {
   // ---- 上部サマリーカードの数字を用意 ----
   const total = summary ? summary.total : 0; // 今月の合計
   const percent = summary ? summary.percent : null; // 先月比（%）。前月0なら null
+  const income = summary ? summary.income_total || 0 : 0; // 今月の収入合計
+  const savings = income - total; // 貯金額（収入 − 支出）
   const budgetTotal = budgets.reduce((s, b) => s + b.budget, 0); // 予算合計
   const budgetSpent = budgets.reduce((s, b) => s + b.spent, 0); // 消化合計
   const remaining = budgetTotal - budgetSpent; // 残り
@@ -69,9 +71,50 @@ function HistoryScreen({ token, transactions, categories, onNavigate }) {
   const groups = {};
   for (const t of transactions) {
     if (!t.date.startsWith(monthPrefix)) continue; // 表示月以外は除外
+    if ((t.kind || "expense") !== "expense") continue; // 収入は支出リストに出さない
     (groups[t.date] = groups[t.date] || []).push(t);
   }
   const sortedDates = Object.keys(groups).sort((a, b) => (a < b ? 1 : -1));
+
+  // ---- キャラ（しろくま）のひとこと：今の状況に合わせて ----
+  const nowD = new Date();
+  const isCurrentMonth =
+    ymStr(ym) ===
+    `${nowD.getFullYear()}-${String(nowD.getMonth() + 1).padStart(2, "0")}`;
+  // 予算を一番オーバーしているカテゴリ
+  const overCat = [...budgets]
+    .filter((b) => b.over)
+    .sort((a, b) => b.spent - b.budget - (a.spent - a.budget))[0];
+  const mascotSay = () => {
+    if (overCat) {
+      const n = catInfo(overCat.category).name || "カテゴリ";
+      return `「${n}」が予算を ¥${(
+        overCat.spent - overCat.budget
+      ).toLocaleString()} オーバー！ ここを見直してみよう🐻‍❄️`;
+    }
+    if (income > 0) {
+      if (savings > 0) {
+        // 今月なら着地予測（このペースだといくら貯まりそうか）
+        if (isCurrentMonth && total > 0) {
+          const dim = new Date(
+            nowD.getFullYear(),
+            nowD.getMonth() + 1,
+            0
+          ).getDate();
+          const projExp = Math.round((total / nowD.getDate()) * dim);
+          const projSave = income - projExp;
+          if (projSave > 0)
+            return `いい調子！ このペースだと今月は約 ¥${projSave.toLocaleString()} 貯金できそうだよ🐻‍❄️`;
+        }
+        return `今月は ¥${savings.toLocaleString()} 貯金できてるね！ えらい🐻‍❄️`;
+      }
+      return "今月は支出が収入を上回ってるよ。ムリなく見直していこう🐻‍❄️";
+    }
+    if (budgets.length > 0) {
+      return "予算内でいい調子！ 収入も記録すると貯金額が見えるよ🐻‍❄️";
+    }
+    return "今日もコツコツ記録していこう🐻‍❄️";
+  };
 
   return (
     <div className="cozy">
@@ -106,7 +149,27 @@ function HistoryScreen({ token, transactions, categories, onNavigate }) {
             )}
           </div>
 
-          <div className="ch-summary-amount">¥{total.toLocaleString()}</div>
+          {/* 収入 / 支出 / 貯金 */}
+          <div className="ch-io">
+            <div className="ch-io-item">
+              <span className="ch-io-label">収入</span>
+              <strong className="ch-io-val is-income">
+                ¥{income.toLocaleString()}
+              </strong>
+            </div>
+            <div className="ch-io-item">
+              <span className="ch-io-label">支出</span>
+              <strong className="ch-io-val">¥{total.toLocaleString()}</strong>
+            </div>
+            <div className="ch-io-item">
+              <span className="ch-io-label">貯金</span>
+              <strong
+                className={"ch-io-val " + (savings < 0 ? "is-over" : "is-income")}
+              >
+                ¥{savings.toLocaleString()}
+              </strong>
+            </div>
+          </div>
 
           {/* 予算バー（予算が設定されている時だけ表示） */}
           {budgetTotal > 0 ? (
@@ -119,6 +182,7 @@ function HistoryScreen({ token, transactions, categories, onNavigate }) {
               </div>
               <div className="ch-budget-row">
                 <span>予算 ¥{budgetTotal.toLocaleString()}</span>
+                <span>使用 ¥{budgetSpent.toLocaleString()}</span>
                 <span>
                   残り{" "}
                   <strong className={remaining < 0 ? "is-over" : ""}>
@@ -131,6 +195,12 @@ function HistoryScreen({ token, transactions, categories, onNavigate }) {
             <div className="ch-budget-empty">予算はまだ設定されていません</div>
           )}
         </section>
+
+        {/* キャラ（しろくま）のひとこと */}
+        <div className="ch-mascot">
+          <span className="ch-mascot-face">🐻‍❄️</span>
+          <p className="ch-mascot-bubble">{mascotSay()}</p>
+        </div>
 
         {/* ===== 日付ごとの支出リスト ===== */}
         <section className="ch-list">
@@ -179,7 +249,7 @@ function HistoryScreen({ token, transactions, categories, onNavigate }) {
 
         {/* ===== マスコット（うさぎ）のひとこと ===== */}
         <section className="ch-mascot">
-          <div className="ch-mascot-avatar">🐰</div>
+          <div className="ch-mascot-avatar">🐻‍❄️</div>
           <div className="ch-mascot-bubble">
             「今週もコツコツ記録できてるね！ この調子でいこう♪」
           </div>

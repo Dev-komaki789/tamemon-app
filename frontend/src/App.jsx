@@ -296,7 +296,7 @@ function App() {
         <div className="app-spinner" />
         <p className="app-loading-main">読み込み中…</p>
         <p className="app-loading-sub">
-          無料サーバーのため、しばらく使っていないと初回だけ起動に少し時間がかかります🐰
+          無料サーバーのため、しばらく使っていないと初回だけ起動に少し時間がかかります🐻‍❄️
         </p>
       </div>
     );
@@ -418,7 +418,7 @@ function App() {
         dcontent = (
           <div className="pc-soon">
             <strong>この画面のPC版は準備中です</strong>
-            ウィンドウ幅を狭めるとスマホ版でご覧いただけます🐰
+            ウィンドウ幅を狭めるとスマホ版でご覧いただけます🐻‍❄️
           </div>
         );
       }

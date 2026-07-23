@@ -24,7 +24,7 @@ function ComingSoon({ current, title, onNavigate }) {
           <p style={{ fontWeight: 700, color: "var(--text)" }}>
             この画面はまだ準備中です
           </p>
-          <p style={{ fontSize: 13 }}>近いうちに Cozy デザインで作ります🐰</p>
+          <p style={{ fontSize: 13 }}>近いうちに Cozy デザインで作ります🐻‍❄️</p>
         </div>
 
         <BottomNav current={current} onNavigate={onNavigate} />

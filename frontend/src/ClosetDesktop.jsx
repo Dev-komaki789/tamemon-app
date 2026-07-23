@@ -25,7 +25,7 @@ function ClosetDesktop() {
   const items = OUTFITS.filter((o) => tab === "all" || o.category === tab);
   const toggle = (o) => {
     if (!o.owned) {
-      alert(`「${o.name}」はまだ持っていません（ショップで入手予定）🐰`);
+      alert(`「${o.name}」はまだ持っていません（ショップで入手予定）🐻‍❄️`);
       return;
     }
     setEquipped((cur) =>
@@ -103,7 +103,7 @@ function ClosetDesktop() {
           </button>
           <button
             className="kd-save"
-            onClick={() => alert("保存は準備中です（所持品連携はこれから）🐰")}
+            onClick={() => alert("保存は準備中です（所持品連携はこれから）🐻‍❄️")}
           >
             💾 変更を保存
           </button>
