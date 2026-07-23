@@ -46,6 +46,11 @@ function App() {
   const [categories, setCategories] = useState([]);
   const [coins, setCoins] = useState(0); // 所持コイン（/api/profile/ から取得）
   const [ownedModels, setOwnedModels] = useState([]); // 購入済みモデル（ずかん用）
+  // 初回読み込み中フラグ。リロード時にトークンがあれば最初から読み込み中にして
+  // 「空の画面 → データがパッと出る」のチラつきを防ぐ
+  const [loading, setLoading] = useState(
+    () => !!localStorage.getItem("token")
+  );
 
   // ===== 入力フォームの状態 =====
   const [categoryId, setCategoryId] = useState("");
@@ -73,7 +78,7 @@ function App() {
 
   // 支出一覧を取得（トークン付き）
   const loadTransactions = () => {
-    fetch(`${API}/api/transactions/`, { headers: authHeaders() })
+    return fetch(`${API}/api/transactions/`, { headers: authHeaders() })
       .then((res) => {
         if (!res.ok) throw new Error("transactions取得失敗"); // 500等はここで弾く
         return res.json();
@@ -85,7 +90,7 @@ function App() {
 
   // カテゴリ一覧を取得（トークン付き）
   const loadCategories = () => {
-    fetch(`${API}/api/categories/`, { headers: authHeaders() })
+    return fetch(`${API}/api/categories/`, { headers: authHeaders() })
       .then((res) => {
         if (!res.ok) throw new Error("categories取得失敗");
         return res.json();
@@ -96,7 +101,7 @@ function App() {
 
   // 自分の財布（コイン）を取得
   const loadProfile = () => {
-    fetch(`${API}/api/profile/`, { headers: authHeaders() })
+    return fetch(`${API}/api/profile/`, { headers: authHeaders() })
       .then((res) => res.json())
       .then((data) => setCoins(data.coins))
       .catch(() => {});
@@ -104,7 +109,7 @@ function App() {
 
   // ずかん用のモデル一覧を取得（デモ版なので全モデルを開放して表示）
   const loadOwned = () => {
-    fetch(`${API}/api/shop/items/`, { headers: authHeaders() })
+    return fetch(`${API}/api/shop/items/`, { headers: authHeaders() })
       .then((res) => res.json())
       .then((items) => {
         const models = items.map((it) => ({
@@ -124,17 +129,22 @@ function App() {
     loadOwned();
   };
 
-  // トークンがある時（＝ログイン済み）だけデータを読み込む
+  // トークンがある時（＝ログイン済み）だけデータを読み込む。
+  // 初回は「読み込み中」画面を出す（無料サーバーの起動待ちで固まって見えないように）
   useEffect(() => {
     if (!token) return;
-    loadTransactions();
-    loadCategories();
-    loadProfile(); // コイン残高も取得
-    loadOwned(); // 購入済みモデルも取得
+    setLoading(true);
+    Promise.allSettled([
+      loadTransactions(),
+      loadCategories(),
+      loadProfile(), // コイン残高も取得
+      loadOwned(), // 購入済みモデルも取得
+    ]).finally(() => setLoading(false));
   }, [token]);
 
   // ログイン成功時の共通処理（トークン保存＋ユーザー名記憶）
   const applyAuth = (data, username) => {
+    setLoading(true); // すぐ「読み込み中」画面へ（起動待ちで空に見えないように）
     setToken(data.token);
     localStorage.setItem("token", data.token);
     setLoginUsername(username);
@@ -175,6 +185,30 @@ function App() {
     setCoins(0);
     setOwnedModels([]);
   };
+
+  // ===== 自動ログアウト（一定時間 操作が無かったらログアウト）=====
+  // ログイン中だけ有効。操作のたびに最終操作時刻を更新し、30分無操作で自動ログアウト。
+  useEffect(() => {
+    if (!token) return;
+    const IDLE_LIMIT = 30 * 60 * 1000; // 30分（ミリ秒）
+    let last = Date.now();
+    const mark = () => {
+      last = Date.now();
+    };
+    const events = ["mousemove", "keydown", "click", "scroll", "touchstart"];
+    events.forEach((e) => window.addEventListener(e, mark, { passive: true }));
+    // 30秒ごとに「最後の操作からどれだけ経ったか」をチェック
+    const iv = setInterval(() => {
+      if (Date.now() - last > IDLE_LIMIT) {
+        handleLogout();
+        alert("しばらく操作がなかったため、自動的にログアウトしました。");
+      }
+    }, 30 * 1000);
+    return () => {
+      clearInterval(iv);
+      events.forEach((e) => window.removeEventListener(e, mark));
+    };
+  }, [token]);
 
   const categoryName = (id) => {
     const found = categories.find((c) => c.id === id);
@@ -253,6 +287,19 @@ function App() {
   // ===== 未ログインなら cozy なログイン/新規登録画面 =====
   if (!token) {
     return <LoginScreen onLogin={doLogin} onRegister={doRegister} />;
+  }
+
+  // ===== ログイン直後の初回読み込み中（無料サーバーの起動待ち対策）=====
+  if (loading) {
+    return (
+      <div className="cozy app-loading">
+        <div className="app-spinner" />
+        <p className="app-loading-main">読み込み中…</p>
+        <p className="app-loading-sub">
+          無料サーバーのため、しばらく使っていないと初回だけ起動に少し時間がかかります🐰
+        </p>
+      </div>
+    );
   }
 
   // ===== 新デザイン（Cozy）を表示するモード（＝これがデフォルト）=====
